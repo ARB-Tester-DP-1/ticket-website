@@ -1,0 +1,99 @@
+/* Zuerst Handy, ab 760px Tabellenansicht */
+:root { --akzent:#1f3a5f; --link:#1a4f8b; --text:#1c1c1c; --grau:#595959; --linie:#cfd3d8; --flaeche:#f3f4f6; --feldrand:#7d8590; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Liberation Sans",Arial,sans-serif; color:var(--text); background:#fff; }
+a { color:var(--link); text-decoration:underline; }
+:focus-visible { outline:2px solid #000; outline-offset:2px; }
+.menue :focus-visible { outline-color:#fff; }
+.sprung { position:absolute; left:-9999px; }
+.sprung:focus { left:8px; top:8px; background:#fff; padding:8px; z-index:1; }
+.nurvorlesen { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+.menue { background:var(--akzent); color:#fff; }
+.menue nav { max-width:1160px; margin:0 auto; padding:0 6px; display:flex; flex-wrap:wrap; }
+.menue a, .menue button { display:inline-block; padding:10px; color:#fff; text-decoration:none; background:none; border:0; font:inherit; min-height:44px; cursor:pointer; }
+.menue a:hover, .menue button:hover { text-decoration:underline; }
+.menue a[aria-current] { font-weight:600; box-shadow:inset 0 -3px 0 #fff; }
+.menue .rechts { margin-left:auto; }
+
+main { max-width:1160px; margin:0 auto; padding:14px 16px 40px; }
+h1 { font-size:1.25rem; line-height:1.3; margin:0 0 10px; }
+h2 { font-size:1rem; margin:22px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--linie); }
+p { margin:0 0 10px; }
+.grau { color:var(--grau); }
+.kopf { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.kopf h1 { margin:0; }
+
+label { display:block; font-weight:600; margin-bottom:3px; }
+input, select, textarea { width:100%; font:inherit; color:inherit; background:#fff; border:1px solid var(--feldrand); border-radius:2px; padding:8px; min-height:44px; }
+textarea { min-height:110px; resize:vertical; }
+input[type=file] { border:0; padding:8px 0; }
+.feld { margin-bottom:12px; }
+.knopf { display:inline-block; font:inherit; padding:9px 16px; min-height:44px; border:1px solid var(--akzent); border-radius:2px; background:#fff; color:var(--akzent); text-decoration:none; cursor:pointer; }
+.knopf:hover { background:var(--flaeche); }
+.knopf.haupt { background:var(--akzent); color:#fff; }
+.knopf.haupt:hover { background:#162b47; }
+
+.zaehler { display:flex; flex-wrap:wrap; gap:0 18px; margin:0 0 8px; padding:0; list-style:none; }
+.zaehler a { display:inline-block; padding:8px 0; }
+.zaehler a[aria-current] { color:var(--text); font-weight:600; text-decoration:none; }
+.filter { background:var(--flaeche); border:1px solid var(--linie); padding:10px; margin-bottom:12px; }
+.filter .reihe { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:end; }
+.filter .breit { grid-column:1/-1; }
+
+.s-offen{color:#1a4f8b} .s-arbeit{color:#7a5000} .s-wartet{color:#0f5f66} .s-erledigt{color:#2a6635}
+.p-niedrig{color:#595959} .p-hoch{color:#96450a} .p-dringend{color:#a31818;font-weight:600}
+
+/* Tabelle am Handy als Liste */
+table.liste { width:100%; border-collapse:collapse; border-top:1px solid var(--linie); display:block; }
+.liste thead { display:none; }
+.liste tbody { display:block; }
+.liste tr { display:flex; flex-wrap:wrap; gap:0 12px; padding:10px 0; border-bottom:1px solid var(--linie); }
+.liste td { padding:0; font-size:.9375rem; }
+.liste td.titel { order:-1; flex:0 0 100%; font-size:1rem; padding-bottom:2px; }
+.liste td.neben { color:var(--grau); }
+.liste tr.neu td.titel a { font-weight:700; }
+.liste .weg { display:none; }
+
+.detail { display:flex; flex-direction:column; }
+.angaben { order:-1; background:var(--flaeche); border:1px solid var(--linie); padding:10px 12px; }
+.angaben h2 { margin-top:0; }
+.angaben dl { display:grid; grid-template-columns:auto 1fr; gap:3px 14px; margin:0; }
+.angaben dt { color:var(--grau); } .angaben dd { margin:0; }
+.angaben form { margin-top:12px; padding-top:12px; border-top:1px solid var(--linie); }
+.text { white-space:pre-line; overflow-wrap:anywhere; max-width:46em; }
+.eintrag { padding:10px 0; border-bottom:1px solid var(--linie); }
+.eintrag header { margin-bottom:3px; }
+.eintrag p { margin:0; }
+.eintrag.aenderung { padding:6px 0; color:var(--grau); font-size:.9375rem; }
+.anhang { margin:6px 0 0; padding:0; list-style:none; }
+.intern { border:1px solid #cdbf8a; background:#fbf8ec; padding:10px 12px; margin-top:24px; }
+.intern h2 { margin-top:0; border-color:#cdbf8a; }
+.intern .eintrag { border-color:#e2d9b5; }
+.intern form { margin-top:10px; }
+.intern textarea { min-height:70px; }
+.hinweis { border:1px solid var(--linie); border-left:4px solid var(--akzent); padding:10px 12px; margin:0 0 14px; }
+
+@media (min-width:760px) {
+  body { font-size:15px; }
+  h1 { font-size:1.35rem; }
+  input, select, .knopf { min-height:34px; padding:5px 10px; }
+  .menue a, .menue button { min-height:0; padding:9px 12px; }
+  .zaehler a { padding:3px 0; }
+  .filter .reihe { grid-template-columns:2fr 1fr 1fr 1fr auto; }
+  .filter .breit { grid-column:auto; }
+  .nur-handy { display:none; }
+  table.liste { display:table; }
+  .liste thead { display:table-header-group; }
+  .liste tbody { display:table-row-group; }
+  .liste tr { display:table-row; }
+  .liste tr:hover td { background:var(--flaeche); }
+  .liste th { text-align:left; background:var(--flaeche); border-bottom:1px solid var(--feldrand); padding:6px 8px; white-space:nowrap; font-weight:600; }
+  .liste td, .liste td.titel { font-size:inherit; padding:6px 8px; border-bottom:1px solid var(--linie); vertical-align:top; }
+  .liste td:not(.titel) { white-space:nowrap; }
+  .liste .weg { display:table-cell; }
+  .detail { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:28px; align-items:start; }
+  .angaben { order:0; }
+  .detail > div > h2:first-child { margin-top:0; }
+}
