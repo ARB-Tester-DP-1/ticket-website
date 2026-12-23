@@ -52,6 +52,17 @@ Zeiten werden in UTC gespeichert und in Ortszeit angezeigt.
 
 Fremde Tickets liefern "Nicht gefunden", damit ihre Existenz nicht erkennbar ist.
 
+## Aufbau der Oberfläche
+
+Vorbild: klassisches Verwaltungsprogramm mit Navigationsbaum.
+
+- Kopfzeile mit Programmname und Abmelden, darunter links der Baum, rechts das Arbeitsfenster mit Titelleiste.
+- Der Baum enthält Aktionen, Ticketlisten mit Zählern je Status und (nur Admin) die Verwaltung.
+- Tabelle mit Gitterlinien und abwechselnd hellgelben Zeilen, Sortierung über den Tabellenkopf.
+- Fußleiste mit Seitenwahl und Schaltflächen, darunter eine Statuszeile mit dem angemeldeten Benutzer.
+- Einfache, einfarbige Symbole aus eigenen SVG-Dateien. Keine Farbverläufe, Schatten oder Diagramme.
+- Am Handy öffnet "Menü" den Baum, die Tabelle wird zur Liste. Funktioniert ohne JavaScript.
+
 ## Regeln
 
 1. Der Nutzer wählt die Priorität beim Erstellen (Vorgabe: normal). Danach ändert sie nur der Admin.

@@ -8,45 +8,61 @@
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
-<header class="menue"><nav aria-label="Hauptmenü">
-<a href="meine-tickets.html" aria-current="page">Meine Tickets</a>
-<a href="#">Neues Ticket</a>
-<button type="button" class="rechts">Abmelden</button>
-</nav></header>
-<main id="inhalt">
-<div class="kopf"><h1>Meine Tickets</h1><a class="knopf haupt" href="#">Neues Ticket</a></div>
+<header class="kopf"><a class="menuelink" href="#menue">Menü</a><strong>IT-Tickets</strong><button type="button" class="rechts">Abmelden</button></header>
+<nav id="menue" class="baum fenster" aria-label="Navigation">
+<div class="leiste">Navigation</div>
+<ul>
+<li><span class="ordner">Aktionen</span>
+<ul>
+<li><a class="i-neu" href="#">Neues Ticket</a></li>
+</ul></li>
+<li><span class="ordner">Tickets</span>
+<ul>
+<li><a href="meine-tickets.html" aria-current="page">Meine Tickets (3)</a></li>
+</ul></li>
+<li><span class="ordner">Mein Konto</span>
+<ul>
+<li><a class="i-person" href="#">Passwort ändern</a></li>
+</ul></li>
+</ul>
+<a class="zu" href="#inhalt">Menü schließen</a>
+</nav>
+<main id="inhalt"><div class="fenster">
+<h1 class="leiste">Meine Tickets [1 - 3 / 3]</h1>
 <table class="liste">
 <thead><tr><th scope="col">Nr.</th><th scope="col">Titel</th><th scope="col">Status</th><th scope="col">Priorität</th><th scope="col">Kategorie</th><th scope="col">Erstellt</th><th scope="col">Letzte Änderung</th></tr></thead>
 <tbody>
 <tr>
-<td class="neben">27</td>
+<td>27</td>
 <td class="titel"><a href="ticket-nutzer.html">WLAN im Gästezimmer bricht ab</a></td>
 <td><span class="s-offen">offen</span></td>
 <td><span class="p-dringend">dringend</span></td>
 <td class="weg">Netzwerk</td>
 <td class="weg">23.12.2026</td>
-<td class="neben">23.12.2026 18:42</td>
+<td>23.12.2026 18:42</td>
 </tr>
 <tr class="neu">
-<td class="neben">24</td>
+<td>24</td>
 <td class="titel"><a href="ticket-nutzer.html">Fernseher findet Mediathek nicht</a><span class="nurvorlesen"> (ungelesen)</span></td>
 <td><span class="s-wartet">wartet auf Rückmeldung</span></td>
 <td><span class="p-hoch">hoch</span></td>
 <td class="weg">Smart Home</td>
 <td class="weg">20.12.2026</td>
-<td class="neben">22.12.2026 20:03</td>
+<td>22.12.2026 20:03</td>
 </tr>
 <tr>
-<td class="neben">14</td>
+<td>14</td>
 <td class="titel"><a href="ticket-nutzer.html">Tablet verbindet sich nicht mit dem Drucker</a></td>
 <td><span class="s-erledigt">erledigt</span></td>
 <td><span class="p-normal">normal</span></td>
 <td class="weg">Drucker</td>
 <td class="weg">28.11.2026</td>
-<td class="neben">30.11.2026 19:20</td>
+<td>30.11.2026 19:20</td>
 </tr>
 </tbody>
 </table>
-</main>
+<div class="fuss"><button type="button" class="knopf" disabled>Zurück</button><span>Seite 1 von 1</span><button type="button" class="knopf" disabled>Weiter</button><a class="knopf haupt rechts" href="#">Neues Ticket</a></div>
+</div></main>
+<footer class="statuszeile">Benutzer: <strong>Anna</strong></footer>
 </body>
 </html>

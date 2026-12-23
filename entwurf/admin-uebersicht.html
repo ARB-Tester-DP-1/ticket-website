@@ -8,96 +8,113 @@
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
-<header class="menue"><nav aria-label="Hauptmenü">
-<a href="admin-uebersicht.html" aria-current="page">Tickets (2 neu)</a>
-<a href="#">Neues Ticket</a>
-<a href="#">Nutzer</a>
-<a href="#">Kategorien</a>
-<button type="button" class="rechts">Abmelden</button>
-</nav></header>
-<main id="inhalt">
-<div class="kopf"><h1>Tickets</h1></div>
-<ul class="zaehler" aria-label="Tickets je Status">
-<li><a href="#" aria-current="true">Nicht erledigt (6)</a></li>
+<header class="kopf"><a class="menuelink" href="#menue">Menü</a><strong>IT-Tickets</strong><button type="button" class="rechts">Abmelden</button></header>
+<nav id="menue" class="baum fenster" aria-label="Navigation">
+<div class="leiste">Navigation</div>
+<ul>
+<li><span class="ordner">Aktionen</span>
+<ul>
+<li><a class="i-neu" href="#">Neues Ticket</a></li>
+<li><a class="i-neu" href="#">Nutzer anlegen</a></li>
+</ul></li>
+<li><span class="ordner">Tickets</span>
+<ul>
+<li><a href="admin-uebersicht.html" aria-current="page">Nicht erledigt (6)</a></li>
 <li><a href="#">offen (2)</a></li>
 <li><a href="#">in Arbeit (2)</a></li>
 <li><a href="#">wartet auf Rückmeldung (2)</a></li>
 <li><a href="#">erledigt (21)</a></li>
 <li><a href="#">Alle (27)</a></li>
+</ul></li>
+<li><span class="ordner">Verwaltung</span>
+<ul>
+<li><a class="i-person" href="#">Nutzer</a></li>
+<li><a href="#">Kategorien</a></li>
+</ul></li>
+<li><span class="ordner">Mein Konto</span>
+<ul>
+<li><a class="i-person" href="#">Passwort ändern</a></li>
+</ul></li>
 </ul>
-<form class="filter"><div class="reihe">
+<a class="zu" href="#inhalt">Menü schließen</a>
+</nav>
+<main id="inhalt"><div class="fenster">
+<h1 class="leiste">Tickets: Nicht erledigt [1 - 6 / 6]</h1>
+<form class="filter">
 <div class="breit"><label for="q">Suche</label><input id="q" type="search"></div>
 <div><label for="k">Kategorie</label><select id="k"><option>Alle</option><option>Netzwerk</option><option>Computer</option><option>Drucker</option><option>Smart Home</option><option>Sonstiges</option></select></div>
 <div><label for="p">Priorität</label><select id="p"><option>Alle</option><option>niedrig</option><option>normal</option><option>hoch</option><option>dringend</option></select></div>
 <div><label for="e">Ersteller</label><select id="e"><option>Alle</option><option>Anna</option><option>Maria</option><option>Peter</option></select></div>
 <div class="nur-handy"><label for="so">Sortierung</label><select id="so"><option>Letzte Änderung</option><option>Erstellt</option><option>Priorität</option><option>Status</option><option>Nummer</option></select></div>
 <div><button type="button" class="knopf">Anwenden</button></div>
-</div></form>
+</form>
 <table class="liste">
 <thead><tr><th scope="col"><a href="#">Nr.</a></th><th scope="col"><a href="#">Titel</a></th><th scope="col"><a href="#">Status</a></th><th scope="col"><a href="#">Priorität</a></th><th scope="col"><a href="#">Kategorie</a></th><th scope="col"><a href="#">Ersteller</a></th><th scope="col"><a href="#">Erstellt</a></th><th scope="col" aria-sort="descending"><a href="#">Letzte Änderung</a> ↓</th></tr></thead>
 <tbody>
 <tr class="neu">
-<td class="neben">27</td>
+<td>27</td>
 <td class="titel"><a href="ticket-admin.html">WLAN im Gästezimmer bricht ab</a><span class="nurvorlesen"> (ungelesen)</span></td>
 <td><span class="s-offen">offen</span></td>
 <td><span class="p-dringend">dringend</span></td>
 <td class="weg">Netzwerk</td>
-<td class="neben">Anna</td>
+<td>Anna</td>
 <td class="weg">23.12.2026</td>
-<td class="neben">23.12.2026 18:42</td>
+<td>23.12.2026 18:42</td>
 </tr>
 <tr class="neu">
-<td class="neben">26</td>
+<td>26</td>
 <td class="titel"><a href="ticket-admin.html">Drucker zieht kein Papier ein</a><span class="nurvorlesen"> (ungelesen)</span></td>
 <td><span class="s-offen">offen</span></td>
 <td><span class="p-normal">normal</span></td>
 <td class="weg">Drucker</td>
-<td class="neben">Peter</td>
+<td>Peter</td>
 <td class="weg">22.12.2026</td>
-<td class="neben">23.12.2026 09:15</td>
+<td>23.12.2026 09:15</td>
 </tr>
 <tr>
-<td class="neben">24</td>
+<td>24</td>
 <td class="titel"><a href="ticket-admin.html">Fernseher findet Mediathek nicht</a></td>
 <td><span class="s-wartet">wartet auf Rückmeldung</span></td>
 <td><span class="p-hoch">hoch</span></td>
 <td class="weg">Smart Home</td>
-<td class="neben">Anna</td>
+<td>Anna</td>
 <td class="weg">20.12.2026</td>
-<td class="neben">22.12.2026 20:03</td>
+<td>22.12.2026 20:03</td>
 </tr>
 <tr>
-<td class="neben">23</td>
+<td>23</td>
 <td class="titel"><a href="ticket-admin.html">Laptop startet sehr langsam</a></td>
 <td><span class="s-arbeit">in Arbeit</span></td>
 <td><span class="p-normal">normal</span></td>
 <td class="weg">Computer</td>
-<td class="neben">Maria</td>
+<td>Maria</td>
 <td class="weg">18.12.2026</td>
-<td class="neben">21.12.2026 17:30</td>
+<td>21.12.2026 17:30</td>
 </tr>
 <tr>
-<td class="neben">21</td>
+<td>21</td>
 <td class="titel"><a href="ticket-admin.html">Neue Lampe im Flur einbinden</a></td>
 <td><span class="s-arbeit">in Arbeit</span></td>
 <td><span class="p-niedrig">niedrig</span></td>
 <td class="weg">Smart Home</td>
-<td class="neben">Peter</td>
+<td>Peter</td>
 <td class="weg">15.12.2026</td>
-<td class="neben">19.12.2026 11:08</td>
+<td>19.12.2026 11:08</td>
 </tr>
 <tr>
-<td class="neben">19</td>
+<td>19</td>
 <td class="titel"><a href="ticket-admin.html">E-Mail-Konto auf neuem Handy einrichten</a></td>
 <td><span class="s-wartet">wartet auf Rückmeldung</span></td>
 <td><span class="p-normal">normal</span></td>
 <td class="weg">Sonstiges</td>
-<td class="neben">Maria</td>
+<td>Maria</td>
 <td class="weg">12.12.2026</td>
-<td class="neben">16.12.2026 08:51</td>
+<td>16.12.2026 08:51</td>
 </tr>
 </tbody>
 </table>
-</main>
+<div class="fuss"><button type="button" class="knopf" disabled>Zurück</button><span>Seite 1 von 1</span><button type="button" class="knopf" disabled>Weiter</button><a class="knopf haupt rechts" href="#">Neues Ticket</a></div>
+</div></main>
+<footer class="statuszeile">2 ungelesen | Benutzer: <strong>Admin</strong></footer>
 </body>
 </html>
