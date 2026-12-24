@@ -6,7 +6,35 @@ Nach außen ist nur Port **8443** auf der angegebenen IP-Adresse offen. Die Port
 
 ## Installation
 
-**Voraussetzungen:** Raspberry Pi mit 64-Bit-System, [Docker mit Compose](https://docs.docker.com/engine/install/debian/), Internetzugang für die Installation.
+**Voraussetzungen:** Raspberry Pi mit 64-Bit-System (`dpkg --print-architecture` zeigt `arm64`), Internetzugang, etwa 200 MB freier Arbeitsspeicher und 2 GB Speicherplatz. Getestet auf einem Pi mit 1 GB, auf dem auch Pi-hole läuft.
+
+### Docker installieren
+
+Nur nötig, wenn `docker compose version` einen Fehler zeigt. Die Blöcke einzeln ausführen ([Quelle](https://docs.docker.com/engine/install/debian/)):
+
+```sh
+sudo apt-get update && sudo apt-get install -y ca-certificates curl git
+```
+
+```sh
+sudo install -m 0755 -d /etc/apt/keyrings &&
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc &&
+sudo chmod a+r /etc/apt/keyrings/docker.asc &&
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list
+```
+
+```sh
+sudo apt-get update && sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+```sh
+sudo usermod -aG docker $USER
+exit
+```
+
+Der letzte Block erlaubt Docker ohne `sudo` und gibt dem Benutzer damit praktisch Root-Rechte. Er gilt erst nach einer neuen Anmeldung. Danach muss `docker ps` eine leere Tabelle ohne Fehler zeigen.
+
+### Ticketsystem einrichten
 
 1. In der FRITZ!Box dem Pi eine feste IPv4-Adresse geben: Heimnetz > Netzwerk > Gerät bearbeiten > "Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen".
 2. Projekt auf den Pi holen, am besten gleich mit automatischer Aktualisierung: [ANLEITUNG_AUTOUPDATE](ANLEITUNG_AUTOUPDATE.md), Schritte 1 bis 3.

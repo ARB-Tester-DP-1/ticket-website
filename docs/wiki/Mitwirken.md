@@ -7,6 +7,7 @@ ticket-website/
 ├── README.md                  # Kurzüberblick
 ├── LICENSE                    # MIT
 ├── compose.yaml               # startet alles auf dem Pi
+├── compose.internet.yaml      # Zusatz für den Zugang aus dem Internet
 ├── compose.gaeste.yaml        # Zusatz für das Gästenetz
 ├── .env.example               # Vorlage für die Einstellungen
 ├── .github/workflows/
@@ -15,8 +16,10 @@ ticket-website/
 │   └── pages.yml              # docs → Projektwebseite (MkDocs)
 ├── docs/
 │   ├── wiki/                  # Quelle dieses Wikis
+│   ├── ANLEITUNG_NUTZER.md    # Kurzanleitung zum Weitergeben
 │   ├── ANLEITUNG.md           # Installation auf dem Pi
 │   ├── ANLEITUNG_AUTOUPDATE.md
+│   ├── ANLEITUNG_INTERNET.md
 │   ├── ANLEITUNG_GAESTENETZ.md
 │   ├── LOKAL_TESTEN.md        # Website auf dem PC
 │   └── bilder/

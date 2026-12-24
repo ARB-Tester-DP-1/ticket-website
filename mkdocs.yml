@@ -52,11 +52,13 @@ markdown_extensions:
 nav:
   - Start: index.md
   - Grundlagen:
+      - So funktioniert es: So-funktioniert-es.md
       - Architektur: Architektur.md
       - Schnellstart: Schnellstart.md
       - Lokal testen: LOKAL_TESTEN.md
       - Bedienung: Bedienung.md
   - Anleitungen:
+      - Für Nutzer: ANLEITUNG_NUTZER.md
       - Installation: ANLEITUNG.md
       - Automatische Aktualisierung: ANLEITUNG_AUTOUPDATE.md
       - Zugang aus dem Internet: ANLEITUNG_INTERNET.md
