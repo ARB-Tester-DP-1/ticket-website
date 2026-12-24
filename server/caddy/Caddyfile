@@ -2,18 +2,24 @@
 	admin off
 	# Port 80 wird nicht benoetigt
 	auto_https disable_redirects
+	# Einziger Port. Hierueber laeuft auch die Pruefung fuer Let's Encrypt.
+	https_port 8443
 	# Aufrufe ueber die IP-Adresse senden keinen Namen, dann gilt dieses Zertifikat
 	default_sni {$TICKET_IP}
 	skip_install_trust
-	# Nur TCP ist freigegeben, daher kein HTTP/3
 	servers {
+		# Nur TCP ist freigegeben, daher kein HTTP/3
 		protocols h1 h2
+		# Absichtlich langsame Verbindungen beenden
+		timeouts {
+			read_header 10s
+			read_body 5m
+			idle 2m
+		}
 	}
 }
 
-{$TICKET_ADRESSEN} {
-	# Eigene lokale CA, keine Verbindung zu externen Diensten
-	tls internal
+(anwendung) {
 	# Grobe Obergrenze. Die genaue Pruefung mit Meldung erledigt die Anwendung.
 	request_body {
 		max_size 100MB
@@ -22,3 +28,12 @@
 	header -Server
 	reverse_proxy app:8000
 }
+
+{$TICKET_ADRESSEN} {
+	# Eigene lokale CA, keine Verbindung zu externen Diensten
+	tls internal
+	import anwendung
+}
+
+# Nur mit compose.internet.yaml vorhanden
+import /etc/caddy/zusatz/*.caddy

@@ -37,7 +37,7 @@ flask run
 ## Ausprobieren
 
 1. Als `anna` anmelden, Passwort ändern, Ticket mit Bild erstellen.
-2. In einem privaten Fenster als `admin` anmelden, antworten und den Status ändern.
+2. In einem privaten Fenster als `admin` anmelden und die Zwei-Faktor-Anmeldung einrichten (Authenticator-App nötig), dann antworten und den Status ändern.
 3. Als `anna` die Antwort lesen und das Ticket als erledigt bestätigen.
 4. Unter "Mein Konto > Design" ein anderes Design wählen.
 

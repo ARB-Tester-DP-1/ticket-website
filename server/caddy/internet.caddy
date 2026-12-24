@@ -1,0 +1,11 @@
+# Oeffentliche Adresse mit Zertifikat von Let's Encrypt, siehe docs/ANLEITUNG_INTERNET.md
+{$TICKET_DOMAIN} {
+	tls {
+		issuer acme {
+			# Port 80 ist nicht freigegeben, geprueft wird ueber 443
+			disable_http_challenge
+		}
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	import anwendung
+}

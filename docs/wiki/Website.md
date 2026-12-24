@@ -8,6 +8,8 @@ Web-Oberfläche des Ticketsystems. Code: [`server/web/`](https://github.com/ARB-
 |---|---|---|
 | /anmelden | Anmeldung | alle |
 | /passwort | Passwort ändern (Pflicht nach Startpasswort) | angemeldet |
+| /anmelden/code | zweiter Schritt der Anmeldung | nach richtigem Passwort |
+| /zwei-faktor | Zwei-Faktor-Anmeldung einrichten, entfernen | angemeldet |
 | /design | Design wählen | angemeldet |
 | /tickets | Meine Tickets bzw. Admin-Übersicht | Nutzer: eigene, Admin: alle |
 | /tickets/neu | Titel, Beschreibung, Kategorie, Priorität, Bilder | angemeldet |
@@ -37,6 +39,7 @@ Verwaltung blau, Schlicht. Alle nutzen dasselbe HTML und dieselbe Grundlage (`ba
 |---|---|
 | `__init__.py` | `create_app()`, Fehlerseiten, Sicherheits-Header |
 | `anmeldung.py` | Anmeldung, Sitzungen, CSRF, Sperre, Design |
+| `zweifaktor.py` | Einmalcodes und Ersatzcodes |
 | `ticketseiten.py` | Tickets; `_sichtbar()` legt fest, wer welche Tickets sieht |
 | `admin.py` | Nutzer und Kategorien |
 | `bilder.py` | Prüfung der Uploads |
@@ -51,6 +54,7 @@ Verwaltung blau, Schlicht. Alle nutzen dasselbe HTML und dieselbe Grundlage (`ba
 | `TICKET_IP` | feste IPv4-Adresse des Pi im Heimnetz |
 | `TICKET_ADRESSEN` | alle Adressen, unter denen die Seite aufgerufen wird |
 | `TICKET_ZEITZONE` | Vorgabe `Europe/Berlin` |
+| `TICKET_DOMAIN`, `COMPOSE_FILE` | nur mit [Zugang aus dem Internet](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_INTERNET.md) |
 | `GAESTE_IP`, `COMPOSE_FILE` | nur mit [Gästenetz](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_GAESTENETZ.md) |
 
 ## Befehle
@@ -61,6 +65,7 @@ Auf dem Pi jeweils mit `docker compose exec app` davor:
 |---|---|
 | `flask admin-anlegen NAME [ANZEIGENAME]` | Admin-Konto mit zufälligem Startpasswort |
 | `flask passwort-zuruecksetzen NAME` | neues Startpasswort, hebt auch die Sperre auf |
+| `flask zwei-faktor-entfernen NAME` | für einen Admin ohne Handy und Ersatzcodes |
 | `flask testdaten` | Beispiele, nur in leerer Datenbank |
 
 Sichern und Wiederherstellen laufen über die Skripte in `betrieb/`, siehe [Sicherung](Sicherung.md).

@@ -1,0 +1,12 @@
+{% extends "basis.html" %}{% import "teile.html" as teil with context %}
+{% block titel %}Code eingeben{% endblock %}
+{% block inhalt %}
+<section class="gruppe schmal"><h2>Code eingeben</h2>
+{{ teil.fehlertext(fehler) }}
+<form method="post">{{ teil.csrffeld() }}
+<div class="maske">
+<label for="code">Code</label><div><input id="code" name="code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" maxlength="20" required aria-describedby="chinweis" autofocus><span id="chinweis" class="grau">Aus der Authenticator-App oder ein Ersatzcode</span></div>
+</div>
+<div class="knoepfe"><button class="knopf haupt">Anmelden</button><a class="knopf" href="{{ url_for('anmeldung.anmelden') }}">Abbrechen</a></div>
+</form></section>
+{% endblock %}

@@ -22,5 +22,11 @@
 <p>Das bisherige Passwort wird ungültig und der Nutzer überall abgemeldet.</p>
 <form method="post" action="{{ url_for('admin.neues_startpasswort', nr=n.id) }}">{{ teil.csrffeld() }}
 <button class="knopf">Neues Startpasswort erzeugen</button></form></section>
+{% if zwei_faktor %}
+<section class="gruppe schmal"><h2>Handy verloren</h2>
+<p>Entfernt die Zwei-Faktor-Anmeldung und meldet den Nutzer überall ab.</p>
+<form method="post" action="{{ url_for('admin.zwei_faktor_entfernen', nr=n.id) }}">{{ teil.csrffeld() }}
+<button class="knopf">Zwei-Faktor-Anmeldung entfernen</button></form></section>
+{% endif %}
 {% endif %}
 {% endblock %}

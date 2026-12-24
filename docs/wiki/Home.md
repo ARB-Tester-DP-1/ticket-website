@@ -2,7 +2,7 @@
 
 Ein Ticketsystem für das Heimnetz. Familie und Gäste melden IT-Probleme, der Admin bearbeitet sie. Läuft mit Docker Compose auf einem Raspberry Pi.
 
-> **Nur für das Heimnetz.** Keine Portfreigabe ins Internet einrichten. Siehe [Sicherheit](Sicherheit.md).
+> **Portfreigabe nur nach Anleitung.** Zuerst die Schritte in [Zugang aus dem Internet](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_INTERNET.md) erledigen.
 
 ## Wo anfangen?
 
@@ -11,6 +11,7 @@ Ein Ticketsystem für das Heimnetz. Familie und Gäste melden IT-Probleme, der A
 | das System **auf dem PC ausprobieren** | [Lokal testen](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/LOKAL_TESTEN.md) |
 | es **auf dem Pi installieren** | [Installation](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG.md) |
 | den Pi **automatisch aktualisieren** | [Automatische Aktualisierung](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_AUTOUPDATE.md) |
+| es **aus dem Internet** erreichen | [Zugang aus dem Internet](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_INTERNET.md) |
 | **Gäste** zulassen | [Gästenetz](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_GAESTENETZ.md) |
 | verstehen, **wie es funktioniert** | [Architektur](Architektur.md) |
 | wissen, **was fertig ist** | [Stand und Roadmap](Roadmap.md) |

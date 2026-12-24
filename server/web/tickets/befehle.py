@@ -1,4 +1,4 @@
-"""Befehle fuer den Betrieb: flask admin-anlegen, passwort-zuruecksetzen, testdaten,
+"""Befehle fuer den Betrieb: flask admin-anlegen, passwort-zuruecksetzen, zwei-faktor-entfernen, testdaten,
 sicherung, wiederherstellen."""
 import os
 import shutil
@@ -13,6 +13,7 @@ import click
 from flask import current_app
 from flask.cli import with_appcontext
 
+from . import zweifaktor
 from .anmeldung import hasher, startpasswort
 from .db import datenbankpfad, db, eine, jetzt, transaktion
 from .regeln import Eingabefehler, anmeldename
@@ -27,7 +28,7 @@ def _anlegen(con, name, anzeige, rolle):
 
 
 def registrieren(app):
-    for befehl in (admin_anlegen, passwort_zuruecksetzen, testdaten, sicherung, wiederherstellen):
+    for befehl in (admin_anlegen, passwort_zuruecksetzen, zwei_faktor_entfernen, testdaten, sicherung, wiederherstellen):
         app.cli.add_command(befehl)
 
 
@@ -62,8 +63,23 @@ def passwort_zuruecksetzen(name):
         con.execute("UPDATE nutzer SET passwort_hash = ?, passwort_aendern = 1, aktiv = 1 WHERE id = ?",
                     (neuer_hash, n["id"]))
         con.execute("DELETE FROM sitzungen WHERE nutzer_id = ?", (n["id"],))
+        con.execute("DELETE FROM anmeldung_offen WHERE nutzer_id = ?", (n["id"],))
         con.execute("DELETE FROM anmeldeversuche WHERE anmeldename = ?", (n["anmeldename"],))
     click.echo(f"Neues Startpasswort für {n['anmeldename']}: {passwort}")
+
+
+@click.command("zwei-faktor-entfernen")
+@with_appcontext
+@click.argument("name")
+def zwei_faktor_entfernen(name):
+    """Fuer einen Admin, der Handy und Ersatzcodes verloren hat."""
+    n = eine("SELECT id, anmeldename FROM nutzer WHERE anmeldename = ?", name.strip().lower())
+    if n is None:
+        raise click.ClickException("Diesen Anmeldenamen gibt es nicht.")
+    with transaktion() as con:
+        zweifaktor.entfernen(con, n["id"])
+        con.execute("DELETE FROM sitzungen WHERE nutzer_id = ?", (n["id"],))
+    click.echo(f"Zwei-Faktor-Anmeldung für {n['anmeldename']} entfernt.")
 
 
 TESTTICKETS = [
@@ -141,7 +157,8 @@ def sicherung():
             db().backup(ziel)  # stimmiger Stand auch im laufenden Betrieb
             ziel.execute("PRAGMA journal_mode = DELETE")
             # Anmeldungen gehoeren nicht in eine Sicherung
-            ziel.execute("DELETE FROM sitzungen")
+            for tabelle in ("sitzungen", "anmeldung_offen", "geraete"):
+                ziel.execute(f"DELETE FROM {tabelle}")
             ziel.commit()
             namen = [z[0] for z in ziel.execute("SELECT speichername FROM anhaenge")]
         finally:

@@ -1,0 +1,7 @@
+# Zusatz fuer den Zugang aus dem Internet, siehe docs/ANLEITUNG_INTERNET.md
+services:
+  caddy:
+    environment:
+      TICKET_DOMAIN: ${TICKET_DOMAIN:?TICKET_DOMAIN fehlt in .env}
+    volumes:
+      - ./server/caddy/internet.caddy:/etc/caddy/zusatz/internet.caddy:ro

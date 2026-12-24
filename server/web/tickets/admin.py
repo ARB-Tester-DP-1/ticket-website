@@ -3,6 +3,7 @@ import sqlite3
 
 from flask import Blueprint, abort, g, redirect, render_template, request, url_for
 
+from . import zweifaktor
 from .anmeldung import hasher, ist_admin, melden, startpasswort
 from .db import alle, db, eine, jetzt, transaktion
 from .regeln import Eingabefehler, anmeldename, auswahl, zeile
@@ -70,11 +71,13 @@ def nutzer_bearbeiten(nr):
                             (anzeige, rolle, aktiv, nr))
                 if not aktiv:
                     con.execute("DELETE FROM sitzungen WHERE nutzer_id = ?", (nr,))
+                    con.execute("DELETE FROM anmeldung_offen WHERE nutzer_id = ?", (nr,))
             melden("Der Nutzer wurde gespeichert.")
             return redirect(url_for("admin.nutzer"))
         except Eingabefehler as f:
             fehler = str(f)
-    return render_template("nutzer_bearbeiten.html", n=n, fehler=fehler, ROLLEN=ROLLEN), \
+    return render_template("nutzer_bearbeiten.html", n=n, fehler=fehler, ROLLEN=ROLLEN,
+                           zwei_faktor=eine("SELECT 1 FROM zwei_faktor WHERE nutzer_id = ? AND aktiv = 1", nr)), \
         422 if fehler else 200
 
 
@@ -89,8 +92,22 @@ def neues_startpasswort(nr):
         con.execute("UPDATE nutzer SET passwort_hash = ?, passwort_aendern = 1 WHERE id = ?",
                     (neuer_hash, nr))
         con.execute("DELETE FROM sitzungen WHERE nutzer_id = ?", (nr,))
+        con.execute("DELETE FROM anmeldung_offen WHERE nutzer_id = ?", (nr,))
         con.execute("DELETE FROM anmeldeversuche WHERE anmeldename = ?", (n["anmeldename"],))
     return render_template("startpasswort.html", name=n["anmeldename"], passwort=passwort)
+
+
+@bp.post("/nutzer/<int:nr>/zwei-faktor")
+def zwei_faktor_entfernen(nr):
+    """Fuer Nutzer, die Handy und Ersatzcodes verloren haben."""
+    _nutzer(nr)
+    if nr == g.nutzer["id"]:
+        abort(400)  # eigene nur mit Passwort und Code
+    with transaktion() as con:
+        zweifaktor.entfernen(con, nr)
+        con.execute("DELETE FROM sitzungen WHERE nutzer_id = ?", (nr,))
+    melden("Die Zwei-Faktor-Anmeldung des Nutzers wurde entfernt.")
+    return redirect(url_for("admin.nutzer_bearbeiten", nr=nr))
 
 
 @bp.route("/kategorien", methods=["GET", "POST"])

@@ -59,6 +59,7 @@ nav:
   - Anleitungen:
       - Installation: ANLEITUNG.md
       - Automatische Aktualisierung: ANLEITUNG_AUTOUPDATE.md
+      - Zugang aus dem Internet: ANLEITUNG_INTERNET.md
       - Gästenetz: ANLEITUNG_GAESTENETZ.md
   - Software:
       - Website: Website.md

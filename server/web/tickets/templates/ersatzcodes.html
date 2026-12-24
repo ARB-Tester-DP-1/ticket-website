@@ -1,0 +1,10 @@
+{% extends "basis.html" %}
+{% set aktiv = 'Zwei-Faktor-Anmeldung' %}
+{% block titel %}Ersatzcodes{% endblock %}
+{% block inhalt %}
+<section class="gruppe schmal"><h2>Ersatzcodes</h2>
+<p>Die Zwei-Faktor-Anmeldung ist eingeschaltet. Mit diesen Codes klappt die Anmeldung auch ohne Handy. Jeder gilt einmal.</p>
+<ul class="codes">{% for c in codes %}<li><code>{{ c }}</code></li>{% endfor %}</ul>
+<p>Werden nur jetzt angezeigt. Bitte ausdrucken oder in einem Passwortmanager speichern.</p>
+<div class="knoepfe"><a class="knopf haupt" href="{{ url_for('tickets.liste') }}">Weiter</a></div></section>
+{% endblock %}
