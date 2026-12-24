@@ -1,0 +1,22 @@
+{% extends "basis.html" %}{% import "teile.html" as teil with context %}
+{% set aktiv = 'Kategorien' %}
+{% block titel %}Kategorien{% endblock %}
+{% block inhalt %}
+{{ teil.fehlertext(fehler) }}
+<section class="gruppe"><h2>Kategorien</h2>
+{% for k in liste %}
+<form class="zeile" method="post">{{ teil.csrffeld() }}<input type="hidden" name="id" value="{{ k.id }}">
+<div class="name"><label for="n{{ k.id }}">Name</label><input id="n{{ k.id }}" name="name" value="{{ k.name }}" maxlength="40" required></div>
+<div><label for="r{{ k.id }}">Reihenfolge</label><input id="r{{ k.id }}" name="reihenfolge" value="{{ k.reihenfolge }}" type="number" min="0" max="9999"></div>
+<label class="haken"><input type="checkbox" name="aktiv" value="1"{% if k.aktiv %} checked{% endif %}> aktiv</label>
+<button class="knopf">Speichern</button><span class="grau">{{ k.tickets }} {{ 'Ticket' if k.tickets == 1 else 'Tickets' }}</span>
+</form>
+{% endfor %}
+</section>
+<section class="gruppe"><h2>Neue Kategorie</h2>
+<form class="zeile" method="post">{{ teil.csrffeld() }}
+<div class="name"><label for="nn">Name</label><input id="nn" name="name" maxlength="40" required></div>
+<div><label for="nr">Reihenfolge</label><input id="nr" name="reihenfolge" value="{{ (liste|map(attribute='reihenfolge')|max) + 10 if liste else 10 }}" type="number" min="0" max="9999"></div>
+<button class="knopf haupt">Anlegen</button>
+</form></section>
+{% endblock %}

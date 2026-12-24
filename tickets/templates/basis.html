@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titel %}{% endblock %} - IT-Tickets</title>
+<link rel="icon" href="{{ url_for('static', filename='design/' ~ design ~ '/ticket.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='basis.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='design/' ~ design ~ '/design.css') }}">
+<script src="{{ url_for('static', filename='bilder.js') }}" defer></script>
+</head>
+<body class="{{ 'mit-menue' if zaehler else 'ohne-menue' }}">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<h1 class="titelleiste">IT-Tickets - {{ self.titel() }}</h1>
+{% if ich %}
+<header class="menue">
+{% if zaehler %}
+<a class="menuelink" href="#menue">Menü</a>
+<a href="{{ url_for('tickets.neu') }}">Neues Ticket</a>
+{% endif %}
+<form method="post" action="{{ url_for('anmeldung.abmelden') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Abmelden</button></form>
+</header>
+{% endif %}
+{% if zaehler %}
+{% macro punkt(ziel, text, symbol='') %}<li><a{% if symbol %} class="i-{{ symbol }}"{% endif %} href="{{ ziel }}"{% if aktiv == text %} aria-current="page"{% endif %}>{{ text }}{{ caller() if caller }}</a></li>{% endmacro %}
+{% macro ansicht_(name, text) %}{% call punkt(url_for('tickets.liste', ansicht=name), text) %} ({{ zaehler[name] }}){% endcall %}{% endmacro %}
+<nav id="menue" class="baum" aria-label="Navigation">
+<div class="spalte">Alle Ordner</div>
+<div class="kasten"><ul>
+<li><span class="ordner">Aktionen</span><ul>
+{{ punkt(url_for('tickets.neu'), 'Neues Ticket', 'neu') }}
+{% if ich.rolle == 'admin' %}{{ punkt(url_for('admin.nutzer_neu'), 'Nutzer anlegen', 'neu') }}{% endif %}
+</ul></li>
+<li><span class="ordner">Tickets</span><ul>
+{% if ich.rolle == 'admin' %}
+{{ ansicht_('aktiv', 'Nicht erledigt') }}
+{{ ansicht_('offen', 'offen') }}
+{{ ansicht_('arbeit', 'in Arbeit') }}
+{{ ansicht_('wartet', 'wartet auf Rückmeldung') }}
+{{ ansicht_('erledigt', 'erledigt') }}
+{{ ansicht_('alle', 'Alle') }}
+{% else %}
+{% call punkt(url_for('tickets.liste'), 'Meine Tickets') %} ({{ zaehler['alle'] }}){% endcall %}
+{% endif %}
+</ul></li>
+{% if ich.rolle == 'admin' %}
+<li><span class="ordner">Verwaltung</span><ul>
+{{ punkt(url_for('admin.nutzer'), 'Nutzer', 'person') }}
+{{ punkt(url_for('admin.kategorien'), 'Kategorien') }}
+</ul></li>
+{% endif %}
+<li><span class="ordner">Mein Konto</span><ul>
+{{ punkt(url_for('anmeldung.design'), 'Design', 'design') }}
+{{ punkt(url_for('anmeldung.passwort'), 'Passwort ändern', 'person') }}
+</ul></li>
+</ul></div>
+<a class="zu knopf" href="#inhalt">Menü schließen</a>
+</nav>
+{% endif %}
+<main id="inhalt" tabindex="-1">
+{% if meldung %}<p class="meldung" role="status">{{ meldung }}</p>{% endif %}
+{% block inhalt %}{% endblock %}
+</main>
+<footer class="statuszeile"><span>{% block status %}{% if zaehler %}{{ zaehler.ungelesen }} ungelesen{% else %}Bereit{% endif %}{% endblock %}</span>{% if ich %}<span>Benutzer: {{ ich.anzeigename }}</span>{% endif %}</footer>
+</body>
+</html>

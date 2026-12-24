@@ -1,0 +1,45 @@
+/* Verwaltung blau: Fensterleisten, Navigationsbaum, gestreifte Tabelle */
+:root { --schrift:Tahoma,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; --grau:#4f4f4f; --link:#123f9c; --grund:#e9ebef; --linie:#ccd3de; --feldrand:#6f87b0; }
+.titelleiste { background-color:#1c449b; color:#fff; }
+.menue { background:#fff; border-bottom:1px solid #8ea8d3; }
+.menue a:hover, .menue button:hover { background:#cddcf3; }
+.spalte { background:#cddcf3; border:1px solid #8ea8d3; font-weight:700; }
+
+main { padding:6px; }
+.baum .kasten { background:#fff; border:1px solid #8ea8d3; border-top:0; padding:6px 8px 10px; }
+.baum ul ul { margin-left:10px; border-left:1px dotted #8b8b8b; padding-left:10px; }
+.baum .ordner { background-image:url(ordner.svg); }
+.baum li a { color:#111; }
+.baum li a[aria-current] { background-color:#cddcf3; font-weight:700; }
+
+.vertieft { border:1px solid #8ea8d3; }
+.filter { background:#e6eefa; border:solid #8ea8d3; border-width:0 1px; padding:8px 10px; }
+.tabelle.vertieft { border-top:1px solid #8ea8d3; }
+.liste tbody tr:nth-child(odd), .eintrag:nth-child(odd) { background-color:#ffffd9; }
+.liste th { background:#cddcf3; border:solid #8ea8d3; border-width:0 1px 1px 0; }
+.knopf, input::file-selector-button { border:1px solid #6b7280; border-radius:2px; background-color:#eceef2; color:#111; }
+.knopf:hover { background-color:#dfe4ed; }
+.knopf.haupt { background-color:#1c449b; border-color:#1c449b; color:#fff; }
+.knopf.haupt:hover { background-color:#163780; }
+.knopf[disabled] { background-color:#eceef2; color:#6a6a6a; border-color:#b8bcc4; }
+.gruppe { margin:0 0 6px; background:#fff; border:1px solid #8ea8d3; }
+.gruppe > h2 { margin:0 -10px 10px; padding:5px 10px; background:#cddcf3; border-bottom:1px solid #8ea8d3; font-weight:700; }
+.intern > h2 { background:#f3e7b8; }
+.meldung { margin:0 0 6px; }
+.statuszeile { border-top:1px solid #8ea8d3; }
+.statuszeile span + span { text-align:right; }
+.fuss { padding:8px 0; }
+@media (min-width:900px) {
+  .spalte { padding:5px 10px; }
+  .baum, .baum:target { display:flex; flex-direction:column; padding-right:0; } .baum .kasten { flex:1; }
+}
+
+.titelleiste { background-image:url(ticket.svg); }
+@media (min-width:900px) {
+  .liste td:first-child { background-image:url(ticket.svg); }
+  .liste.personen td:first-child { background-image:url(person.svg); }
+}
+.baum li a { background-image:url(liste.svg); }
+.baum li a.i-neu { background-image:url(neu.svg); }
+.baum li a.i-person { background-image:url(person.svg); }
+.baum li a.i-design { background-image:url(design.svg); }

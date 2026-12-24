@@ -1,0 +1,27 @@
+#!/usr/sbin/nft -f
+# Laesst aus dem Gaestenetz nur das Ticketsystem zu. Eigene Tabelle: Regeln von Docker,
+# Pi-hole und anderen Programmen bleiben unangetastet.
+# Die beiden Werte anpassen:
+define GAESTE_ANSCHLUSS = "wlan0"
+define GAESTE_IP = 192.168.179.10
+
+table inet ittickets_gaeste
+delete table inet ittickets_gaeste
+
+table inet ittickets_gaeste {
+	chain eingang {
+		# Prioritaet -150: nach der Verbindungsverfolgung, vor den Portfreigaben von Docker.
+		# Gilt damit fuer den Pi selbst, alle Container und die Weiterleitung ins Heimnetz.
+		type filter hook prerouting priority -150; policy accept;
+		iifname != $GAESTE_ANSCHLUSS accept
+		ct state established,related accept
+		ip daddr $GAESTE_IP tcp dport 8443 accept
+		udp sport 67 udp dport 68 accept
+		drop
+	}
+	chain weiterleitung {
+		# Niemand gelangt ueber den Pi vom Heimnetz ins Gaestenetz
+		type filter hook forward priority -150; policy accept;
+		oifname $GAESTE_ANSCHLUSS ct state new drop
+	}
+}

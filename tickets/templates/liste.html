@@ -1,0 +1,45 @@
+{% extends "basis.html" %}{% import "teile.html" as teil with context %}
+{% set aktiv = ansicht_name %}{% set admin = ich.rolle == 'admin' %}
+{% block titel %}{{ ansicht_name }}{% endblock %}
+{% block inhalt %}
+<div class="spalte">Inhalt von "{{ ansicht_name }}"</div>
+{% if admin %}
+<form class="filter" method="get" role="search">
+<input type="hidden" name="ansicht" value="{{ ansicht }}">
+<div class="breit"><label for="q">Suche</label><input id="q" name="q" type="search" value="{{ filter.q }}" maxlength="100"></div>
+<div><label for="k">Kategorie</label><select id="k" name="kategorie"><option value="">Alle</option>{{ teil.paare(kategorien, filter.kategorie) }}</select></div>
+<div><label for="p">Priorität</label><select id="p" name="prioritaet"><option value="">Alle</option>{{ teil.optionen(PRIORITAETEN, filter.prioritaet) }}</select></div>
+<div><label for="e">Ersteller</label><select id="e" name="ersteller"><option value="">Alle</option>{{ teil.paare(nutzer, filter.ersteller) }}</select></div>
+<div class="nur-handy"><label for="so">Sortierung</label><select id="so" name="sort">{% for wert, s in SORTIERUNG.items() %}<option value="{{ wert }}"{% if wert == sort %} selected{% endif %}>{{ s[0] }}</option>{% endfor %}</select></div>
+<div><button class="knopf">Anwenden</button></div>
+</form>
+{% endif %}
+<div class="tabelle vertieft">
+{% if tickets %}
+<table class="liste" role="table" aria-label="{{ ansicht_name }}">
+<thead role="rowgroup"><tr role="row">{% for wert, s in SORTIERUNG.items() if admin or wert != 'ersteller' %}
+{% if wert == sort %}{% set r = 'auf' if richtung == 'ab' else 'ab' %}{% else %}{% set r = 'ab' if wert in ABSTEIGEND_ZUERST else 'auf' %}{% endif %}
+<th role="columnheader" scope="col"{% if wert in ('kategorie', 'erstellt') %} class="weg"{% endif %}{% if wert == sort %} aria-sort="{{ 'descending' if richtung == 'ab' else 'ascending' }}"{% endif %}><a href="{{ url_for('tickets.liste', sort=wert, richtung=r, **filter) }}">{{ s[0] }}</a>{% if wert == sort %} <span aria-hidden="true">{{ '↓' if richtung == 'ab' else '↑' }}</span>{% endif %}</th>{% endfor %}</tr></thead>
+<tbody role="rowgroup">
+{% for t in tickets %}<tr role="row"{% if t.neu %} class="neu"{% endif %}>
+<td role="cell">{{ t.id }}</td>
+<td role="cell" class="titel"><a href="{{ url_for('tickets.detail', nr=t.id) }}">{{ t.titel }}</a>{% if t.neu %}<span class="nurvorlesen"> (ungelesen)</span>{% endif %}</td>
+<td role="cell">{{ teil.status(t.status) }}</td>
+<td role="cell">{{ teil.prio(t.prioritaet) }}</td>
+<td role="cell" class="weg">{{ t.kategorie }}</td>
+{% if admin %}<td role="cell">{{ t.ersteller }}</td>{% endif %}
+<td role="cell" class="weg">{{ t.erstellt_am|datum }}</td>
+<td role="cell">{{ t.geaendert_am|zeit }}</td>
+</tr>
+{% endfor %}</tbody></table>
+{% else %}<p class="leer">Keine Tickets vorhanden.</p>{% endif %}
+</div>
+<div class="fuss">
+{% if seiten > 1 %}
+{% if seite > 1 %}<a class="knopf" href="{{ url_for('tickets.liste', sort=sort, richtung=richtung, seite=seite-1, **filter) }}">Zurück</a>{% endif %}
+<span>Seite {{ seite }} von {{ seiten }}</span>
+{% if seite < seiten %}<a class="knopf" href="{{ url_for('tickets.liste', sort=sort, richtung=richtung, seite=seite+1, **filter) }}">Weiter</a>{% endif %}
+{% endif %}
+<a class="knopf haupt rechts" href="{{ url_for('tickets.neu') }}">Neues Ticket</a></div>
+{% endblock %}
+{% block status %}{{ anzahl }} {{ 'Ticket' if anzahl == 1 else 'Tickets' }}, {{ zaehler.ungelesen }} ungelesen{% endblock %}

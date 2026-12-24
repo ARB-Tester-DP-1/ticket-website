@@ -1,0 +1,33 @@
+/* Schlicht: weisse Seite, feine Linien, keine Symbole */
+:root { --text:#1c1c1c; --grau:#595959; --link:#1a4f8b; --linie:#cfd3d8; --feldrand:#7d8590; }
+.titelleiste { background-color:#1f3a5f; color:#fff; padding-left:14px; }
+.menue { background:#f3f4f6; border-bottom:1px solid var(--linie); padding:2px 4px; }
+.menue a:hover, .menue button:hover { text-decoration:underline; }
+.spalte { font-weight:700; padding:12px 4px 4px; }
+main { padding:0 12px; }
+
+.baum { background:#f3f4f6; border-bottom:1px solid var(--linie); padding:8px 14px; }
+.baum .spalte { display:none; }
+.baum .ordner { font-weight:700; padding-left:0; }
+.baum li a { color:var(--link); padding-left:10px; border-left:3px solid transparent; }
+.baum li a[aria-current] { color:var(--text); font-weight:700; border-left-color:#1f3a5f; }
+
+.lesen { padding:0; }
+.tabelle.vertieft { border-top:1px solid var(--linie); }
+.liste th { background:#f3f4f6; border-bottom:1px solid var(--feldrand); }
+.knopf, input::file-selector-button { border:1px solid #1f3a5f; border-radius:2px; background-color:#fff; color:#1f3a5f; }
+.knopf:hover { background-color:#f3f4f6; }
+.knopf.haupt { background-color:#1f3a5f; color:#fff; }
+.knopf.haupt:hover { background-color:#162b47; }
+.knopf[disabled] { background-color:#fff; color:#6a6a6a; border-color:#b8bcc4; }
+.gruppe { padding-inline:0; }
+.gruppe > h2 { margin:0 0 8px; padding-bottom:4px; border-bottom:1px solid var(--linie); font-weight:700; }
+.eintrag { padding-inline:0; }
+.intern .vertieft { padding:0 8px; border:1px solid #cdbf8a; }
+.statuszeile { border-top:1px solid var(--linie); background:#f3f4f6; color:var(--grau); }
+.statuszeile span + span { text-align:right; }
+@media (min-width:900px) {
+  .baum { border-bottom:0; border-right:1px solid var(--linie); }
+  .liste td, .liste td.titel { border-right:0; }
+  .liste td:first-child { padding-left:8px; }
+}

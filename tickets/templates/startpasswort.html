@@ -1,0 +1,12 @@
+{% extends "basis.html" %}
+{% set aktiv = 'Nutzer' %}
+{% block titel %}Startpasswort{% endblock %}
+{% block inhalt %}
+<section class="gruppe schmal"><h2>Startpasswort</h2>
+<div class="maske">
+<span class="grau">Anmeldename</span><span class="wert">{{ name }}</span>
+<span class="grau">Startpasswort</span><code class="wert">{{ passwort }}</code>
+</div>
+<p>Wird nur jetzt angezeigt. Bei der ersten Anmeldung muss ein eigenes Passwort gewählt werden.</p>
+<div class="knoepfe"><a class="knopf haupt" href="{{ url_for('admin.nutzer') }}">Zur Liste</a></div></section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "basis.html" %}{% import "teile.html" as teil with context %}
+{% set aktiv = 'Nutzer anlegen' %}
+{% block titel %}Nutzer anlegen{% endblock %}
+{% block inhalt %}
+<section class="gruppe schmal"><h2>Nutzer anlegen</h2>
+{{ teil.fehlertext(fehler) }}
+<form method="post">{{ teil.csrffeld() }}
+<div class="maske">
+<label for="z">Name</label><input id="z" name="anzeigename" value="{{ f.anzeigename }}" maxlength="50" autocomplete="off" required>
+<label for="a">Anmeldename</label><input id="a" name="anmeldename" value="{{ f.anmeldename }}" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<label for="r">Rolle</label><select id="r" name="rolle">{{ teil.paare(ROLLEN.items(), f.rolle or 'nutzer') }}</select>
+</div>
+<div class="knoepfe"><button class="knopf haupt">Speichern</button><a class="knopf" href="{{ url_for('admin.nutzer') }}">Abbrechen</a></div>
+</form></section>
+{% endblock %}

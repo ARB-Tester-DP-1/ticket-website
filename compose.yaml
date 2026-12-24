@@ -1,0 +1,47 @@
+name: ittickets
+
+services:
+  app:
+    build: .
+    image: ittickets-app
+    restart: unless-stopped
+    environment:
+      TICKETS_ZEITZONE: ${TICKET_ZEITZONE:-Europe/Berlin}
+    volumes:
+      - daten:/daten
+    networks: [intern]          # kein Zugang zum Heimnetz oder Internet
+    read_only: true
+    tmpfs: ["/tmp:size=128m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  caddy:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      TICKET_ADRESSEN: ${TICKET_ADRESSEN:?Bitte .env anlegen, siehe README}
+      TICKET_IP: ${TICKET_IP:?Bitte .env anlegen, siehe README}
+    ports:
+      # Nur diese eine Adresse und nur dieser Port. 53, 80 und 443 bleiben frei.
+      - "${TICKET_IP}:8443:8443/tcp"
+    volumes:
+      - ./betrieb/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    networks: [intern, aussen]
+    read_only: true
+    tmpfs: ["/config", "/tmp"]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]  # verlangt das Caddy-Programm beim Start
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  intern:
+    internal: true
+  aussen:
+
+volumes:
+  daten:
+  caddy:

@@ -1,0 +1,45 @@
+/* Windows 95: Kanten nur aus Rahmenlinien */
+:root { --schrift:"Microsoft Sans Serif","MS Sans Serif",Arial,"Liberation Sans",sans-serif; --text:#000; --grau:#404040; --link:#0000c0; --grund:#c0c0c0; --linie:#c0c0c0; --feldrand:#808080; }
+body { padding:3px; }
+:focus-visible { outline:2px dotted #000; }
+.titelleiste { background-color:#000080; color:#fff; }
+.menue { border-bottom:1px solid #808080; }
+.menue a:hover, .menue button:hover { background:#000080; color:#fff; }
+.spalte, .statuszeile span { border:1px solid; border-color:#808080 #fff #fff #808080; }
+.spalte { margin:3px 0; }
+
+.baum, main { padding:0; }
+.baum .kasten { background:#fff; padding:6px; border:2px solid; border-color:#808080 #fff #fff #808080; }
+.baum ul ul { margin-left:10px; border-left:1px dotted #808080; padding-left:10px; }
+.baum .ordner { background-image:url(ordner.svg); }
+.baum li a { color:#000; }
+.baum li a[aria-current] { background-color:#000080; color:#fff; }
+
+input, select, textarea, .vertieft { border:2px solid; border-color:#808080 #fff #fff #808080; }
+select { appearance:none; background-image:url(pfeil.svg); background-repeat:no-repeat; background-position:right 0 center; background-size:auto 100%; padding-right:44px; }
+.knopf, .liste th, input::file-selector-button { border:2px solid; border-color:#fff #404040 #404040 #fff; background-color:#c0c0c0; color:#000; }
+.knopf:active { border-color:#404040 #fff #fff #404040; }
+.knopf.haupt { box-shadow:0 0 0 1px #000; }
+.knopf:focus-visible { outline:1px dotted #000; outline-offset:-6px; box-shadow:0 0 0 1px #000; }
+.knopf[disabled] { color:#5a5a5a; }
+.gruppe { border:2px groove #fff; }
+.gruppe > h2 { margin:-.7em 0 6px -4px; padding:0 4px; background:var(--grund); width:fit-content; }
+.zeile { border-color:#808080; }
+.meldung, .fehler { background:#ffffe1; border-color:#000; }
+.fehler { margin-top:4px; }
+.statuszeile { gap:2px; margin-top:2px; }
+@media (min-width:900px) {
+  body { column-gap:5px; }
+  .spalte { padding:2px 8px; } select { padding-right:26px; }
+  .baum, .baum:target { display:flex; flex-direction:column; } .baum .kasten { flex:1; }
+}
+
+.titelleiste { background-image:url(ticket.svg); }
+@media (min-width:900px) {
+  .liste td:first-child { background-image:url(ticket.svg); }
+  .liste.personen td:first-child { background-image:url(person.svg); }
+}
+.baum li a { background-image:url(liste.svg); }
+.baum li a.i-neu { background-image:url(neu.svg); }
+.baum li a.i-person { background-image:url(person.svg); }
+.baum li a.i-design { background-image:url(design.svg); }

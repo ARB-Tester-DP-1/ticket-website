@@ -1,0 +1,18 @@
+{% extends "basis.html" %}{% import "teile.html" as teil with context %}
+{% set aktiv = 'Neues Ticket' %}
+{% block titel %}Neues Ticket{% endblock %}
+{% block inhalt %}
+<section class="gruppe"><h2>Neues Ticket</h2>
+{{ teil.fehlertext(fehler) }}{% if hatte_bilder %}<p>Bitte die Bilder erneut auswählen.</p>{% endif %}
+<form method="post" enctype="multipart/form-data">{{ teil.csrffeld() }}
+<div class="maske antwort">
+<label for="titel">Titel</label><input id="titel" name="titel" value="{{ f.titel }}" maxlength="120" required>
+<label class="oben" for="b">Beschreibung</label><textarea id="b" name="beschreibung" maxlength="5000" required>
+{{ f.beschreibung }}</textarea>
+<label for="k">Kategorie</label><select id="k" name="kategorie" required><option value="">Bitte wählen</option>{{ teil.paare(kategorien, f.kategorie) }}</select>
+<label for="p">Priorität</label><select id="p" name="prioritaet">{{ teil.optionen(PRIORITAETEN, f.prioritaet or 'normal') }}</select>
+{{ teil.bildfeld() }}
+</div>
+<div class="knoepfe"><button class="knopf haupt">Speichern</button><a class="knopf" href="{{ url_for('tickets.liste') }}">Abbrechen</a></div>
+</form></section>
+{% endblock %}

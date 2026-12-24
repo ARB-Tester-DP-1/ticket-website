@@ -1,0 +1,8 @@
+{% macro csrffeld() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro fehlertext(text) %}{% if text %}<p class="fehler" role="alert">{{ text }}</p>{% endif %}{% endmacro %}
+{% macro optionen(werte, gewaehlt) %}{% for w in werte %}<option{% if w == gewaehlt %} selected{% endif %}>{{ w }}</option>{% endfor %}{% endmacro %}
+{% macro paare(werte, gewaehlt) %}{% for w in werte %}<option value="{{ w[0] }}"{% if w[0]|string == gewaehlt|string %} selected{% endif %}>{{ w[1] }}</option>{% endfor %}{% endmacro %}
+{% macro status(s) %}<span class="s-{{ {'offen':'offen','in Arbeit':'arbeit','erledigt':'erledigt'}.get(s, 'wartet') }}">{{ s }}</span>{% endmacro %}
+{% macro prio(p) %}<span class="p-{{ p }}">{{ p }}</span>{% endmacro %}
+{% macro bildfeld() %}<label for="bilder">Bilder</label><div><input id="bilder" name="bilder" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="bilderhinweis"><span id="bilderhinweis" class="grau">Bis zu 5, JPG, PNG oder WebP, je bis 5 MB</span></div>{% endmacro %}
+{% macro bildliste(liste) %}{% if liste %}<ul class="anhang">{% for a in liste %}<li><a href="{{ url_for('tickets.anhang', nr=a.id) }}">{{ a.dateiname }}</a> <span class="grau">({{ a.groesse|groesse }})</span></li>{% endfor %}</ul>{% endif %}{% endmacro %}
