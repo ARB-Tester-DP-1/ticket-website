@@ -137,14 +137,27 @@ def aktuelles_design():
     return wert if wert in DESIGNS else "xp"
 
 
-def _sitzung_beginnen(nutzer_id):
+class PasswortGeaendert(Exception):
+    """Waehrend der Anmeldung kam ein neues Passwort dazwischen."""
+
+
+def _noch_gueltig(con, nutzer):
+    """In der Transaktion, die den Zugang anlegt: Gilt noch das Passwort, das geprueft wurde?
+    Sonst ueberlebt eine laufende Anmeldung das neue Startpasswort."""
+    if not con.execute("SELECT 1 FROM nutzer WHERE id = ? AND passwort_hash = ? AND aktiv = 1",
+                       (nutzer["id"], nutzer["passwort_hash"])).fetchone():
+        raise PasswortGeaendert
+
+
+def _sitzung_beginnen(nutzer):
     token = secrets.token_urlsafe(32)
     with transaktion() as con:
+        _noch_gueltig(con, nutzer)
         con.execute("DELETE FROM sitzungen WHERE laeuft_ab_am <= ?", (jetzt(),))
         con.execute(
             """INSERT INTO sitzungen (token_hash, nutzer_id, csrf_token, erstellt_am, laeuft_ab_am)
                VALUES (?, ?, ?, ?, ?)""",
-            (_hash(token), nutzer_id, secrets.token_urlsafe(32), jetzt(), jetzt(SITZUNGSDAUER)),
+            (_hash(token), nutzer["id"], secrets.token_urlsafe(32), jetzt(), jetzt(SITZUNGSDAUER)),
         )
     return token
 
@@ -187,7 +200,7 @@ def passwort_stimmt(gespeichert, eingabe):
 def _einlassen(nutzer):
     """Beginnt die Sitzung, nachdem alle Faktoren geprueft sind."""
     antwort = redirect(url_for("tickets.liste"))
-    _cookie_setzen(antwort, "sitzung", _sitzung_beginnen(nutzer["id"]), int(SITZUNGSDAUER.total_seconds()))
+    _cookie_setzen(antwort, "sitzung", _sitzung_beginnen(nutzer), int(SITZUNGSDAUER.total_seconds()))
     _cookie_setzen(antwort, "design", nutzer["design"], 365 * 86400)
     geraet = request.cookies.get(_cookie("geraet"), "")
     # Nur selbst vergebene Werte weiterverwenden
@@ -220,16 +233,21 @@ def anmelden():
             if nutzer and stimmt and nutzer["aktiv"]:
                 db().execute("DELETE FROM anmeldeversuche WHERE anmeldename = ? AND ip = ?",
                              (name, ip))
-                if not eine("SELECT 1 FROM zwei_faktor WHERE nutzer_id = ? AND aktiv = 1", nutzer["id"]):
-                    return _einlassen(nutzer)
-                token = secrets.token_urlsafe(32)
-                with transaktion() as con:
-                    con.execute("DELETE FROM anmeldung_offen WHERE laeuft_ab_am <= ?", (jetzt(),))
-                    con.execute("INSERT INTO anmeldung_offen (token_hash, nutzer_id, laeuft_ab_am) VALUES (?, ?, ?)",
-                                (_hash(token), nutzer["id"], jetzt(FRIST_CODE)))
-                antwort = redirect(url_for("anmeldung.code"))
-                _cookie_setzen(antwort, "zwischen", token, int(FRIST_CODE.total_seconds()))
-                return antwort
+                try:
+                    if not eine("SELECT 1 FROM zwei_faktor WHERE nutzer_id = ? AND aktiv = 1", nutzer["id"]):
+                        return _einlassen(nutzer)
+                    token = secrets.token_urlsafe(32)
+                    with transaktion() as con:
+                        _noch_gueltig(con, nutzer)
+                        con.execute("DELETE FROM anmeldung_offen WHERE laeuft_ab_am <= ?", (jetzt(),))
+                        con.execute(
+                            "INSERT INTO anmeldung_offen (token_hash, nutzer_id, laeuft_ab_am) VALUES (?, ?, ?)",
+                            (_hash(token), nutzer["id"], jetzt(FRIST_CODE)))
+                    antwort = redirect(url_for("anmeldung.code"))
+                    _cookie_setzen(antwort, "zwischen", token, int(FRIST_CODE.total_seconds()))
+                    return antwort
+                except PasswortGeaendert:
+                    pass  # wie ein falsches Passwort
             fehler, code = "Anmeldename oder Passwort ist falsch.", 401
     neu = not g.csrf
     if neu:
@@ -256,6 +274,8 @@ def code():
             zweifaktor.pruefen(nutzer["id"], request.form.get("code", ""))
             db().execute("DELETE FROM anmeldung_offen WHERE token_hash = ?", (schluessel,))
             return _einlassen(nutzer)
+        except PasswortGeaendert:
+            return redirect(url_for("anmeldung.anmelden"))
         except Eingabefehler as f:
             fehler = str(f)
     return render_template("code.html", fehler=fehler), 401 if fehler else 200
@@ -263,13 +283,10 @@ def code():
 
 @bp.route("/zwei-faktor", methods=["GET", "POST"])
 def zwei_faktor():
-    """Einrichten, oder nach Pruefung von Passwort und Code wieder entfernen."""
+    """Einrichten oder wieder entfernen, beides nur mit Passwort und Code."""
     ich, fehler = g.nutzer, ""
     if request.method == "POST":
         try:
-            if not ich["zwei_faktor"]:
-                codes = zweifaktor.einschalten(ich["id"], request.form.get("code", ""), ich["token_hash"])
-                return render_template("ersatzcodes.html", codes=codes)
             versuch = (ich["anmeldename"], request.remote_addr or "")
             if not _versuch_buchen(*versuch):
                 raise Eingabefehler("Zu viele Fehlversuche. Bitte in 15 Minuten erneut versuchen.")
@@ -277,6 +294,9 @@ def zwei_faktor():
             if not passwort_stimmt(zeile["passwort_hash"], request.form.get("passwort", "")):
                 raise Eingabefehler("Das Passwort ist falsch.")
             db().execute("DELETE FROM anmeldeversuche WHERE anmeldename = ? AND ip = ?", versuch)
+            if not ich["zwei_faktor"]:
+                codes = zweifaktor.einschalten(ich["id"], request.form.get("code", ""), ich["token_hash"])
+                return render_template("ersatzcodes.html", codes=codes)
             zweifaktor.pruefen(ich["id"], request.form.get("code", ""))
             with transaktion() as con:
                 zweifaktor.entfernen(con, ich["id"])
@@ -321,8 +341,11 @@ def passwort():
                 raise Eingabefehler("Die neuen Passwörter stimmen nicht überein.")
             neuer_hash = hasher.hash(neu)
             with transaktion() as con:
-                con.execute("UPDATE nutzer SET passwort_hash = ?, passwort_aendern = 0 WHERE id = ?",
-                            (neuer_hash, g.nutzer["id"]))
+                # Setzt der Admin im selben Augenblick ein Startpasswort, gilt seines
+                if con.execute("""UPDATE nutzer SET passwort_hash = ?, passwort_aendern = 0
+                                  WHERE id = ? AND passwort_hash = ?""",
+                               (neuer_hash, g.nutzer["id"], zeile["passwort_hash"])).rowcount == 0:
+                    raise Eingabefehler("Das Passwort wurde inzwischen geändert. Bitte neu anmelden.")
                 # Alle anderen Geraete abmelden
                 con.execute("DELETE FROM sitzungen WHERE nutzer_id = ? AND token_hash <> ?",
                             (g.nutzer["id"], g.nutzer["token_hash"]))

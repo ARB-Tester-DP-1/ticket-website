@@ -55,7 +55,7 @@ def admin_anlegen(name, anzeigename):
 @click.argument("name")
 def passwort_zuruecksetzen(name):
     """Setzt ein neues Startpasswort, z. B. fuer einen ausgesperrten Admin."""
-    n = eine("SELECT id, anmeldename FROM nutzer WHERE anmeldename = ?", name.strip().lower())
+    n = eine("SELECT id, anmeldename, aktiv FROM nutzer WHERE anmeldename = ?", name.strip().lower())
     if n is None:
         raise click.ClickException("Diesen Anmeldenamen gibt es nicht.")
     passwort = startpasswort()
@@ -67,6 +67,9 @@ def passwort_zuruecksetzen(name):
         con.execute("DELETE FROM anmeldung_offen WHERE nutzer_id = ?", (n["id"],))
         con.execute("DELETE FROM anmeldeversuche WHERE anmeldename = ?", (n["anmeldename"],))
     click.echo(f"Neues Startpasswort für {n['anmeldename']}: {passwort}")
+    if not n["aktiv"]:
+        click.echo("ACHTUNG: Das Konto war deaktiviert und ist jetzt wieder aktiv. "
+                   "Soll es gesperrt bleiben, unter \"Nutzer\" wieder deaktivieren.")
 
 
 @click.command("zwei-faktor-entfernen")

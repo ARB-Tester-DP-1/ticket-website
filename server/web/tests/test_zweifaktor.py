@@ -16,7 +16,7 @@ def eingeben(b, wert):
 
 def einrichten(b):
     schluessel = re.search(r'<code class="wert">([^<]+)</code>', b.get("/zwei-faktor").text).group(1).replace(" ", "")
-    seite = b.post("/zwei-faktor", {"code": code(geheimnis=schluessel)})
+    seite = b.post("/zwei-faktor", {"passwort": PASSWORT, "code": code(geheimnis=schluessel)})
     return schluessel, re.findall(r"<li><code>([^<]+)</code>", seite.text)
 
 
@@ -96,6 +96,23 @@ def test_nutzer_richtet_freiwillig_ein(app, anna, sql):
         b = Browser(app)
         b.anmelden("anna")
         assert eingeben(b, codes[0].upper()).status_code == erwartet
+
+
+def test_einschalten_nur_mit_passwort(anna, sql):
+    """Sonst sperrt jemand an einer offen gelassenen Sitzung den Nutzer mit dem eigenen Handy aus."""
+    schluessel = re.search(r'<code class="wert">([^<]+)</code>', anna.get("/zwei-faktor").text).group(1).replace(" ", "")
+    richtig = {"code": code(geheimnis=schluessel)}
+    aktiv = "SELECT aktiv FROM zwei_faktor WHERE nutzer_id = 2"
+    assert "Passwort ist falsch" in anna.post("/zwei-faktor", richtig).text
+    assert sql(aktiv) == [(0,)]
+    # Dieselbe Sperre wie bei der Anmeldung: 5 Versuche
+    for _ in range(4):
+        assert "Passwort ist falsch" in anna.post("/zwei-faktor", richtig | {"passwort": "falsch"}).text
+    assert "Zu viele Fehlversuche" in anna.post("/zwei-faktor", richtig | {"passwort": PASSWORT}).text
+    assert sql(aktiv) == [(0,)]
+    sql("DELETE FROM anmeldeversuche")
+    assert anna.post("/zwei-faktor", richtig | {"passwort": PASSWORT}).status_code == 200
+    assert sql(aktiv) == [(1,)]
 
 
 def test_entfernen_nur_mit_passwort_und_code(app, chef, sql):

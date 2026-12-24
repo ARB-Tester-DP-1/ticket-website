@@ -35,7 +35,7 @@ Es kommen keine E-Mails. Schau ab und zu hinein, Tickets mit Neuigkeiten sind **
 Am Handy findest du alles unter "Menü".
 
 - **Design:** Windows XP, Windows 95, Verwaltung blau oder Schlicht. Gilt nur für dich.
-- **Zwei-Faktor-Anmeldung** (empfohlen): Authenticator-App öffnen, QR-Code scannen, Code eingeben. Die 8 Ersatzcodes gut aufheben, damit kommst du auch ohne Handy hinein.
+- **Zwei-Faktor-Anmeldung** (empfohlen): Authenticator-App öffnen, QR-Code scannen, dein Passwort und den Code eingeben. Die 8 Ersatzcodes gut aufheben, damit kommst du auch ohne Handy hinein.
 
 ## Hilfe
 

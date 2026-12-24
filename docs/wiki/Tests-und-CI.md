@@ -31,6 +31,7 @@ python -m pytest -q ../../betrieb/tests   # Linux
 | `test_sicherheit.py` | Sperre, Sitzungen, CSRF, XSS, SQL-Injection, Eingaben, Uploads |
 | `test_zweifaktor.py` | Zwei-Faktor-Anmeldung, Ersatzcodes, verteilte Angriffe |
 | `test_ablauf.py` | Ticket von der Meldung bis zur Bestätigung, Suche, Kategorien, Designs, Befehle, Sicherung |
+| `test_gleichzeitig.py` | zwei Admins entmachten sich gleichzeitig, neues Passwort während einer laufenden Anmeldung |
 | `test_notfall.py` | Wiederherstellen mit defekter Datenbank, Sicherung mit fehlender Bilddatei, jeweils in einem eigenen Prozess |
 | `test_speicher.py` | Arbeitsspeicher beim Umwandeln großer Bilder, in einem eigenen Prozess gemessen |
 
