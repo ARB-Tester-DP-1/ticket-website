@@ -14,7 +14,7 @@
 | Uploads | nur JPG, PNG und WebP bis 5 MB; Inhalt wird geprüft und neu gespeichert, Standortdaten entfallen |
 | Arbeitsspeicher | Bilder mit zu vielen Bildpunkten werden abgelehnt; `app` darf höchstens 640 MB belegen, bei mehr startet nur die Anwendung neu |
 | Container | ohne Root, Dateisystem schreibgeschützt; `app` ohne Internetzugang |
-| Aktualisierung | Basis-Images werden wöchentlich erneuert, Python-Pakete meldet Dependabot |
+| Aktualisierung | Basis-Images werden wöchentlich erneuert, Python-Pakete sind mit Prüfsummen festgelegt, neue Versionen meldet Dependabot |
 | Suchmaschinen | per `X-Robots-Tag` ausgeschlossen |
 | Netz | nur Port 8443 an einer festen Adresse; Gäste erreichen über die Firewall nichts anderes |
 

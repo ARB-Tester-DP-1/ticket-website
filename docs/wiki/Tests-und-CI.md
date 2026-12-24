@@ -7,7 +7,7 @@ GitHub Actions ([`build.yml`](https://github.com/ARB-Tester-DP-1/ticket-website/
 | Job | Prüft |
 |---|---|
 | Website (Tests) | pytest: Rechte, Sicherheit, Ablauf, Skripte in `betrieb/` |
-| Container (ARM64 wie auf dem Pi) | baut und startet alles mit Docker Compose, ruft die Seite über HTTPS auf, auch neben absichtlich langsamen Verbindungen, misst den Arbeitsspeicher beim Umwandeln von Bildern, zerstört die Datenbank und prüft nach dem Wiederherstellen Tickets und Bilder |
+| Container (ARM64 wie auf dem Pi) | baut und startet alles mit Docker Compose, vergleicht die Python-Pakete mit der festgelegten Liste, ruft die Seite über HTTPS auf, auch neben absichtlich langsamen Verbindungen, misst den Arbeitsspeicher beim Umwandeln von Bildern, zerstört die Datenbank und prüft nach dem Wiederherstellen Tickets und Bilder |
 | Projektseite (mkdocs --strict) | die Projektseite lässt sich bauen |
 | Links in der Dokumentation | relative Links und Anker |
 | Für den Pi freigeben | nur auf `main` und nur, wenn alles andere grün ist: setzt den Branch `pi` |
