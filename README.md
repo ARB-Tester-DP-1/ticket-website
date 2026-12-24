@@ -11,7 +11,7 @@ Ein Ticketsystem für das Heimnetz. Familie und Gäste melden Probleme mit WLAN,
 
 ```mermaid
 flowchart LR
-    B[Browser] -- "HTTPS, Port 8443" --> C[Caddy]
+    B[Browser] -- "HTTPS" --> C[Caddy]
     subgraph Pi[Raspberry Pi]
         C --> A[Website<br/>Flask] --> D[(SQLite<br/>und Bilder)]
     end
@@ -23,6 +23,8 @@ flowchart LR
 
 | | |
 |---|---|
+| 💡 **[So funktioniert es](docs/wiki/So-funktioniert-es.md)** | Das ganze Projekt einfach erklärt |
+| 🎫 **[Kurzanleitung für Nutzer](docs/ANLEITUNG_NUTZER.md)** | Anmelden und Tickets schreiben, zum Weitergeben |
 | 📖 **[Wiki](docs/wiki/Home.md)** | vollständige Dokumentation: Architektur, Bedienung, Website, Datenbank, Sicherheit, Sicherung, Fehlersuche, FAQ |
 | 🧪 **[Lokal testen](docs/LOKAL_TESTEN.md)** | Website mit Testdaten auf dem eigenen PC, ohne Raspberry Pi und Docker |
 | 🔧 **[Installation](docs/ANLEITUNG.md)** | Einrichtung auf dem Raspberry Pi, Zertifikat, Testdaten |
@@ -39,9 +41,9 @@ Das Wiki liegt als Quelle in [`docs/wiki/`](docs/wiki).
 | Website (Anmeldung, Tickets, Bilder, Verwaltung, vier Designs) | ✅ getestet |
 | Sicherung und Wiederherstellung | ✅ getestet |
 | CI: Tests, Container auf ARM64, Projektseite, Linkprüfung | ✅ |
-| Automatische Aktualisierung | ✅ simuliert · ⏳ auf dem Pi ungetestet |
+| Automatische Aktualisierung | ✅ läuft auf dem Pi |
 | Zwei-Faktor-Anmeldung | ✅ getestet |
-| Zugang aus dem Internet | ✅ simuliert · ⏳ mit echter Portfreigabe ungetestet |
+| Zugang aus dem Internet | ✅ läuft mit FRITZ!Box und DuckDNS |
 | Zugang aus dem Gästenetz | ✅ simuliert · ⏳ mit echter FRITZ!Box ungetestet |
 
 Details und nächste Schritte: [Roadmap](docs/wiki/Roadmap.md).

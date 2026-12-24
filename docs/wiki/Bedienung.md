@@ -1,5 +1,7 @@
 # Bedienung
 
+Kurz und zum Weitergeben: [Kurzanleitung für Nutzer](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_NUTZER.md).
+
 ## Rollen
 
 | | Nutzer | Admin |

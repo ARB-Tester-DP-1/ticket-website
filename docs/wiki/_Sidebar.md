@@ -1,11 +1,13 @@
 **[🏠 Start](Home.md)**
 
 **Grundlagen**
+- [So funktioniert es](So-funktioniert-es.md)
 - [Architektur](Architektur.md)
 - [Schnellstart](Schnellstart.md)
 - [Bedienung](Bedienung.md)
 
 **Anleitungen**
+- [Für Nutzer](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_NUTZER.md)
 - [Lokal testen](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/LOKAL_TESTEN.md)
 - [Installation](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG.md)
 - [Aktualisierung](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_AUTOUPDATE.md)

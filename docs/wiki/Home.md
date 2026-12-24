@@ -8,6 +8,8 @@ Ein Ticketsystem für das Heimnetz. Familie und Gäste melden IT-Probleme, der A
 
 | Ich möchte … | Seite |
 |---|---|
+| **ohne Vorwissen verstehen**, was hier passiert | [So funktioniert es](So-funktioniert-es.md) |
+| **Tickets schreiben** | [Kurzanleitung für Nutzer](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_NUTZER.md) |
 | das System **auf dem PC ausprobieren** | [Lokal testen](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/LOKAL_TESTEN.md) |
 | es **auf dem Pi installieren** | [Installation](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG.md) |
 | den Pi **automatisch aktualisieren** | [Automatische Aktualisierung](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_AUTOUPDATE.md) |
@@ -20,6 +22,7 @@ Ein Ticketsystem für das Heimnetz. Familie und Gäste melden IT-Probleme, der A
 ## Alle Seiten
 
 **Grundlagen**
+- [So funktioniert es](So-funktioniert-es.md) – einfach erklärt
 - [Architektur](Architektur.md) – Aufbau, Weg vom Code zum Pi, Entscheidungen
 - [Schnellstart](Schnellstart.md) – lokal testen, installieren, betreiben
 - [Bedienung](Bedienung.md) – Rollen, Regeln, Designs
