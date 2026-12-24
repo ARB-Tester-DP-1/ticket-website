@@ -2,7 +2,7 @@ name: ittickets
 
 services:
   app:
-    build: .
+    build: server/web
     image: ittickets-app
     restart: unless-stopped
     environment:
@@ -22,13 +22,13 @@ services:
       app:
         condition: service_healthy
     environment:
-      TICKET_ADRESSEN: ${TICKET_ADRESSEN:?Bitte .env anlegen, siehe README}
-      TICKET_IP: ${TICKET_IP:?Bitte .env anlegen, siehe README}
+      TICKET_ADRESSEN: ${TICKET_ADRESSEN:?Bitte .env anlegen, siehe docs/ANLEITUNG.md}
+      TICKET_IP: ${TICKET_IP:?Bitte .env anlegen, siehe docs/ANLEITUNG.md}
     ports:
       # Nur diese eine Adresse und nur dieser Port. 53, 80 und 443 bleiben frei.
       - "${TICKET_IP}:8443:8443/tcp"
     volumes:
-      - ./betrieb/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./server/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy:/data
     networks: [intern, aussen]
     read_only: true

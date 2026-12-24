@@ -5,11 +5,11 @@ set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
 ordner="$PWD"
 if [ "$(id -u)" = 0 ]; then echo "Bitte ohne sudo aufrufen." >&2; exit 1; fi
-[ -f .env ] || { echo "Zuerst .env anlegen, siehe README." >&2; exit 1; }
+[ -f .env ] || { echo "Zuerst .env anlegen, siehe docs/ANLEITUNG.md." >&2; exit 1; }
 docker compose version > /dev/null
 docker info > /dev/null 2>&1 || { echo "Kein Zugriff auf Docker. Benutzer in die Gruppe docker aufnehmen." >&2; exit 1; }
 git ls-remote --exit-code origin refs/heads/pi > /dev/null ||
-    { echo "Der Branch pi ist nicht erreichbar. Deploy-Key prüfen, siehe docs/autoupdate.md." >&2; exit 1; }
+    { echo "Der Branch pi ist nicht erreichbar. Deploy-Key prüfen, siehe docs/ANLEITUNG_AUTOUPDATE.md." >&2; exit 1; }
 
 sudo tee /etc/systemd/system/ittickets-update.service > /dev/null <<EOF
 [Unit]

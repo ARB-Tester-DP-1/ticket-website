@@ -1,0 +1,33 @@
+# Fehlersuche
+
+Zuerst auf dem Pi im Projektordner:
+
+```bash
+docker compose ps
+docker compose logs --tail 50
+```
+
+| Problem | Ursache und Lösung |
+|---|---|
+| `caddy` meldet "cannot assign requested address" | `TICKET_IP` in `.env` ist nicht die Adresse des Pi. Prüfen mit `ip -4 addr` |
+| "port is already allocated" | Port 8443 ist belegt. Prüfen mit `sudo ss -ltnp \| grep 8443` |
+| "Bitte .env anlegen" | `cp .env.example .env` und anpassen |
+| Browser warnt vor dem Zertifikat | normal bei der lokalen CA, siehe [Installation](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG.md#zertifikat) |
+| Zertifikatsfehler trotz installiertem Stammzertifikat | die aufgerufene Adresse fehlt in `TICKET_ADRESSEN` |
+| Anmeldung gesperrt | 15 Minuten warten oder Passwort zurücksetzen |
+| Admin-Passwort vergessen | `docker compose exec app flask passwort-zuruecksetzen NAME` |
+| Gast erreicht die Seite nicht | [Gästenetz](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_GAESTENETZ.md), Schritte 4 und 5 |
+
+## Aktualisierung
+
+```bash
+systemctl list-timers ittickets-update
+journalctl -u ittickets-update -n 50
+```
+
+| Meldung | Lösung |
+|---|---|
+| "von Hand geändert, es wird nichts aktualisiert" | `git status` zeigt die Dateien, `git restore DATEI` verwirft die Änderung |
+| "ist bereits gescheitert" | auf GitHub beheben, der nächste Stand wird wieder versucht. Gleicher Stand: `betrieb/aktualisieren.sh --erneut` |
+| "couldn't find remote ref" | `pi` gibt es erst nach dem ersten erfolgreichen Lauf auf `main` |
+| "Permission denied (publickey)" | Deploy-Key auf GitHub prüfen |

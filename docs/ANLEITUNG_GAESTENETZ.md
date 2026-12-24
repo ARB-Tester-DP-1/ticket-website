@@ -11,9 +11,9 @@ Annahmen in den Beispielen: Heimnetz über LAN-Kabel (`eth0`), Gästenetz über 
 Datei kopieren und in der Kopie oben Anschluss und Gäste-Adresse des Pi eintragen:
 
 ```sh
-sudo cp betrieb/gaestenetz.nft /etc/ittickets-gaestenetz.nft
+sudo cp server/gaestenetz/gaestenetz.nft /etc/ittickets-gaestenetz.nft
 sudo nano /etc/ittickets-gaestenetz.nft
-sudo cp betrieb/ittickets-gaestenetz.service /etc/systemd/system/
+sudo cp server/gaestenetz/ittickets-gaestenetz.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now ittickets-gaestenetz
 sudo nft list table inet ittickets_gaeste

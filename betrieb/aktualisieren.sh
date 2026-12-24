@@ -48,7 +48,7 @@ haupt() {
     local vorvorher
     vorvorher="$(docker image inspect --format '{{.Id}}' ittickets-app:vorher 2>/dev/null || true)"
     docker tag ittickets-app:latest ittickets-app:vorher 2>/dev/null || true
-    git diff --quiet "$alt" "$neu" -- betrieb/Caddyfile || caddy=ja
+    git diff --quiet "$alt" "$neu" -- server/caddy/Caddyfile || caddy=ja
 
     git checkout --quiet --detach "$neu"
     if docker compose build && starten "$caddy" --no-build; then

@@ -1,4 +1,4 @@
-# Zusatz fuer das Gaestenetz, siehe docs/gaestenetz.md
+# Zusatz fuer das Gaestenetz, siehe docs/ANLEITUNG_GAESTENETZ.md
 services:
   caddy:
     ports:

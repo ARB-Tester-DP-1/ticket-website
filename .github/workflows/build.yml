@@ -1,19 +1,20 @@
-name: Prüfen und freigeben
+name: Build
 
 on:
   push:
-    branches: [dev, main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pruefen-${{ github.ref }}
+  group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  tests:
+  web:
+    name: Website (Tests)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -24,9 +25,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: requirements*.txt
+          cache-dependency-path: server/web/requirements*.txt
       - run: pip install -r requirements-dev.txt
+        working-directory: server/web
       - run: python -m pytest -q
+        working-directory: server/web
 
   container:
     name: Container (ARM64 wie auf dem Pi)
@@ -51,10 +54,37 @@ jobs:
         if: failure()
         run: docker compose logs
 
+  pages:
+    # Baut die Projektseite wie pages.yml, aber bei JEDEM Push und ohne zu veröffentlichen
+    name: Projektseite (mkdocs --strict)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r .github/requirements-pages.txt
+      - run: python .github/scripts/pages_prep.py
+      - run: mkdocs build --strict
+
+  links:
+    name: Links in der Dokumentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Relative Links und Anker prüfen
+        run: python3 .github/scripts/linkcheck.py
+
   freigeben:
     name: Für den Pi freigeben
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [tests, container]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [web, container, pages, links]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

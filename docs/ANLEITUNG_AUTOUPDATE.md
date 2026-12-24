@@ -35,7 +35,7 @@ Voraussetzung: Auf `main` ist mindestens ein Lauf erfolgreich gewesen, der Branc
 
    Beim ersten Mal fragt SSH nach dem Fingerabdruck von GitHub. Er muss mit der [Liste von GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) übereinstimmen.
 
-4. Installation nach README ab Schritt 3 (`.env`, Start, Admin-Konto).
+4. [Installation](ANLEITUNG.md) ab Schritt 3 (`.env`, Start, Admin-Konto).
 
 5. Automatik einschalten:
 
