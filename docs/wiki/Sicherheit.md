@@ -12,6 +12,7 @@
 | XSS | automatisches Maskieren, strenge Content Security Policy |
 | SQL-Injection | nur Abfragen mit Platzhaltern |
 | Uploads | nur JPG, PNG und WebP bis 5 MB; Inhalt wird geprüft und neu gespeichert, Standortdaten entfallen |
+| Arbeitsspeicher | Bilder mit zu vielen Bildpunkten werden abgelehnt; `app` darf höchstens 640 MB belegen, bei mehr startet nur die Anwendung neu |
 | Container | ohne Root, Dateisystem schreibgeschützt; `app` ohne Internetzugang |
 | Aktualisierung | Basis-Images werden wöchentlich erneuert, Python-Pakete meldet Dependabot |
 | Suchmaschinen | per `X-Robots-Tag` ausgeschlossen |

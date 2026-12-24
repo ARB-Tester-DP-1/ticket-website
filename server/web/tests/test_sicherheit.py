@@ -215,6 +215,20 @@ def test_weitere_formate(anna, art, typ):
     assert anna.get("/anhaenge/1").mimetype == typ
 
 
+def test_foto_mit_eingebettetem_zweitbild(anna):
+    """Manche Handys legen eine Vorschau als zweites Bild in die Datei (MPO)."""
+    aus = io.BytesIO()
+    Image.new("RGB", (80, 40), "blue").save(
+        aus, "MPO", save_all=True, append_images=[Image.new("RGB", (20, 10), "red")])
+    assert hochladen(anna, (aus.getvalue(), "foto.jpg")).status_code == 302
+    antwort = anna.get("/anhaenge/1")
+    assert antwort.mimetype == "image/jpeg"
+    neu = Image.open(io.BytesIO(antwort.data))
+    assert (neu.format, neu.size, getattr(neu, "n_frames", 1)) == ("JPEG", (80, 40), 1)
+    rot, _, blau = neu.getpixel((40, 20))
+    assert blau > 200 and rot < 50
+
+
 def test_zu_grosse_anfrage(anna):
     antwort = hochladen(anna, (b"\0" * 27 * 1024 * 1024, "x.jpg"))
     assert antwort.status_code == 413

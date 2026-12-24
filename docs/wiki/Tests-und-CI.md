@@ -7,7 +7,7 @@ GitHub Actions ([`build.yml`](https://github.com/ARB-Tester-DP-1/ticket-website/
 | Job | Prüft |
 |---|---|
 | Website (Tests) | pytest: Rechte, Sicherheit, Ablauf, Skripte in `betrieb/` |
-| Container (ARM64 wie auf dem Pi) | baut und startet alles mit Docker Compose, ruft die Seite über HTTPS auf, auch neben absichtlich langsamen Verbindungen, zerstört die Datenbank und prüft nach dem Wiederherstellen Tickets und Bilder |
+| Container (ARM64 wie auf dem Pi) | baut und startet alles mit Docker Compose, ruft die Seite über HTTPS auf, auch neben absichtlich langsamen Verbindungen, misst den Arbeitsspeicher beim Umwandeln von Bildern, zerstört die Datenbank und prüft nach dem Wiederherstellen Tickets und Bilder |
 | Projektseite (mkdocs --strict) | die Projektseite lässt sich bauen |
 | Links in der Dokumentation | relative Links und Anker |
 | Für den Pi freigeben | nur auf `main` und nur, wenn alles andere grün ist: setzt den Branch `pi` |
@@ -32,6 +32,7 @@ python -m pytest -q ../../betrieb/tests   # Linux
 | `test_zweifaktor.py` | Zwei-Faktor-Anmeldung, Ersatzcodes, verteilte Angriffe |
 | `test_ablauf.py` | Ticket von der Meldung bis zur Bestätigung, Suche, Kategorien, Designs, Befehle, Sicherung |
 | `test_notfall.py` | Wiederherstellen mit defekter Datenbank, Sicherung mit fehlender Bilddatei, jeweils in einem eigenen Prozess |
+| `test_speicher.py` | Arbeitsspeicher beim Umwandeln großer Bilder, in einem eigenen Prozess gemessen |
 
 `betrieb/tests/test_betrieb.py` führt `aktualisieren.sh` und `wiederherstellen.sh` mit einem echten Git-Repository und Attrappen für `docker` und `curl` aus: normaler Lauf, Abbruch mit `kill -9` beim Bauen, Starten und Zurückkehren, Baufehler, Startfehler, Sperre während der Wiederherstellung.
 
