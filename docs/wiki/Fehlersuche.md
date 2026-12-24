@@ -14,6 +14,8 @@ docker compose logs --tail 50
 | "Bitte .env anlegen" | `cp .env.example .env` und anpassen |
 | Browser warnt vor dem Zertifikat | normal bei der lokalen CA, siehe [Installation](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG.md#zertifikat) |
 | Zertifikatsfehler trotz installiertem Stammzertifikat | die aufgerufene Adresse fehlt in `TICKET_ADRESSEN` |
+| "database disk image is malformed", "file is not a database" | Datenbank beschädigt: letzte [Sicherung](Sicherung.md) einspielen |
+| "Warnung: Die Bilddatei … fehlt" | nur dieses Bild ist verloren, die Sicherung ist sonst vollständig. In einer älteren Sicherung kann es noch enthalten sein |
 | Anmeldung gesperrt | 15 Minuten warten oder Passwort zurücksetzen |
 | Admin-Passwort vergessen | `docker compose exec app flask passwort-zuruecksetzen NAME` |
 | Handy mit Authenticator verloren | mit Ersatzcode anmelden. Nutzer: der Admin entfernt sie unter "Nutzer". Admin: `docker compose exec app flask zwei-faktor-entfernen NAME` |
