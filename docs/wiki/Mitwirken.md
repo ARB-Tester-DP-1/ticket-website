@@ -53,6 +53,7 @@ git push
 | Sprache | Doku, Kommentare und Bezeichner auf Deutsch, technische Begriffe dürfen englisch bleiben |
 | Python | Versionen in `requirements.txt` festlegen; neue Funktionen mit Test |
 | Rechte | neue Seiten mit Test in `test_rechte.py` |
+| Skripte in `betrieb/` | mit Test in `betrieb/tests/`. `sicherung.sh` muss auch mit dem vorherigen Stand der Anwendung laufen, weil es beim Aktualisieren schon aus dem neuen kommt |
 | Datenbank | Schemaänderungen müssen mit vorhandenen Daten und mit dem vorherigen Stand laufen, weil der Pi bei Fehlern zurückkehrt |
 | Oberfläche | keine Farbverläufe, Schatten, Animationen oder Emojis; jede Änderung in allen vier Designs ansehen |
 | Doku | Wiki-Seiten in `docs/wiki/` bearbeiten, neue Seiten in `Home.md`, `_Sidebar.md` und `mkdocs.yml` eintragen |

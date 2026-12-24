@@ -29,4 +29,4 @@ Die Sicherung wird vorher geprüft. Der bisherige Stand bleibt im Datenvolume im
 
 ## Vor jeder Aktualisierung
 
-Die automatische Aktualisierung sichert vorher selbst nach `sicherungen/vor-update/`, ebenfalls mit höchstens 30 Dateien.
+Die automatische Aktualisierung sichert vor dem Start des neuen Stands selbst nach `sicherungen/vor-update/`, ebenfalls mit höchstens 30 Dateien.

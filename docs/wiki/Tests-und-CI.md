@@ -6,7 +6,7 @@ GitHub Actions ([`build.yml`](https://github.com/ARB-Tester-DP-1/ticket-website/
 
 | Job | Prüft |
 |---|---|
-| Website (Tests) | pytest: Rechte, Sicherheit, Ablauf |
+| Website (Tests) | pytest: Rechte, Sicherheit, Ablauf, Skripte in `betrieb/` |
 | Container (ARM64 wie auf dem Pi) | baut und startet alles mit Docker Compose, ruft die Seite über HTTPS auf, auch neben absichtlich langsamen Verbindungen, zerstört die Datenbank und prüft nach dem Wiederherstellen Tickets und Bilder |
 | Projektseite (mkdocs --strict) | die Projektseite lässt sich bauen |
 | Links in der Dokumentation | relative Links und Anker |
@@ -20,6 +20,7 @@ GitHub Actions ([`build.yml`](https://github.com/ARB-Tester-DP-1/ticket-website/
 cd server/web
 pip install -r requirements-dev.txt
 python -m pytest -q
+python -m pytest -q ../../betrieb/tests   # Linux
 ```
 
 ## Was getestet wird
@@ -32,8 +33,10 @@ python -m pytest -q
 | `test_ablauf.py` | Ticket von der Meldung bis zur Bestätigung, Suche, Kategorien, Designs, Befehle, Sicherung |
 | `test_notfall.py` | Wiederherstellen mit defekter Datenbank, Sicherung mit fehlender Bilddatei, jeweils in einem eigenen Prozess |
 
+`betrieb/tests/test_betrieb.py` führt `aktualisieren.sh` und `wiederherstellen.sh` mit einem echten Git-Repository und Attrappen für `docker` und `curl` aus: normaler Lauf, Abbruch mit `kill -9` beim Bauen, Starten und Zurückkehren, Baufehler, Startfehler, Sperre während der Wiederherstellung.
+
 ## Noch nicht automatisch getestet
 
-- Aktualisierung mit Rückkehr zum alten Stand (von Hand simuliert)
+- Aktualisierung mit echtem Docker auf dem Pi (die Skripte laufen in der CI mit Attrappen)
 - Firewall für das Gästenetz (von Hand simuliert)
 - echter Raspberry Pi und echte FRITZ!Box

@@ -12,7 +12,18 @@ Der Pi holt sich den Stand selbst ab. GitHub braucht keinen Zugang zum Heimnetz,
 
 Einmal pro Woche erneuert der Pi außerdem die Basis-Images (Python, Caddy), damit Sicherheitsupdates auch ohne Änderung am Projekt ankommen. Neue Versionen der Python-Pakete meldet Dependabot als Pull Request nach `dev`.
 
-Bei jeder Aktualisierung werden zuerst die Daten nach `sicherungen/vor-update/` gesichert. Startet der neue Stand nicht, läuft danach wieder der bisherige, und dieser Stand wird nicht erneut versucht.
+Ablauf einer Aktualisierung: neuen Stand bauen, Daten nach `sicherungen/vor-update/` sichern, starten, Erreichbarkeit prüfen. Während des Bauens läuft der bisherige Stand weiter.
+
+| Was schiefgeht | Was der Pi tut |
+|---|---|
+| Bauen scheitert, zum Beispiel weil PyPI oder Docker Hub kurz nicht erreichbar ist | der bisherige Stand läuft weiter, neuer Versuch beim nächsten Lauf |
+| Sicherung scheitert | der bisherige Stand läuft weiter, neuer Versuch beim nächsten Lauf |
+| Der neue Stand startet nicht oder antwortet nicht | zurück zum bisherigen Stand; dieser neue Stand wird nicht erneut versucht |
+| Stromausfall, Neustart oder Zeitüberschreitung mittendrin | der nächste Lauf bemerkt es und holt die Aktualisierung oder die Rückkehr nach |
+
+Als erledigt gilt ein Stand erst, wenn er gestartet ist und geantwortet hat. Der Pi merkt sich das in `.git/ittickets-laeuft`. Fehlt die Datei, etwa beim allerersten Lauf, baut und startet er den aktuellen Stand einmal.
+
+Aktualisierung und `betrieb/wiederherstellen.sh` sperren sich gegenseitig: Während eine Sicherung eingespielt wird, startet keine Aktualisierung. Läuft gerade eine Aktualisierung, wartet das Wiederherstellen auf sie.
 
 ## Einrichtung
 

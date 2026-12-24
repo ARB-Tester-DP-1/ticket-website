@@ -30,6 +30,8 @@ jobs:
         working-directory: server/web
       - run: python -m pytest -q
         working-directory: server/web
+      - name: Skripte in betrieb/ mit Attrappen für docker und curl
+        run: python -m pytest -q betrieb/tests
 
   container:
     name: Container (ARM64 wie auf dem Pi)

@@ -34,6 +34,8 @@ journalctl -u ittickets-update -n 50
 | Meldung | Lösung |
 |---|---|
 | "von Hand geändert, es wird nichts aktualisiert" | `git status` zeigt die Dateien, `git restore DATEI` verwirft die Änderung |
-| "ist bereits gescheitert" | auf GitHub beheben, der nächste Stand wird wieder versucht. Gleicher Stand: `betrieb/aktualisieren.sh --erneut` |
+| "ist bereits gescheitert" | der Stand ließ sich bauen, startete aber nicht: auf GitHub beheben, der nächste Stand wird wieder versucht. Gleicher Stand: `betrieb/aktualisieren.sh --erneut` |
+| "Bauen gescheitert" | meist fehlt kurz das Netz, der nächste Lauf versucht es erneut. Bleibt es dabei: Ausgabe von `docker compose build` ansehen |
+| "Die letzte Aktualisierung wurde unterbrochen" | nichts zu tun, der Lauf holt sie nach |
 | "couldn't find remote ref" | `pi` gibt es erst nach dem ersten erfolgreichen Lauf auf `main` |
 | "Permission denied (publickey)" | Deploy-Key auf GitHub prüfen |
