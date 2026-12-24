@@ -1,0 +1,17 @@
+{% extends "basis.html" %}{% import "teile.html" as teil with context %}
+{% set aktiv = 'Passwort ändern' %}
+{% block titel %}Passwort ändern{% endblock %}
+{% block inhalt %}
+<section class="gruppe schmal"><h2>Passwort ändern</h2>
+{% if ich.passwort_aendern %}<p>Bitte das Startpasswort durch ein eigenes ersetzen.</p>{% endif %}
+{{ teil.fehlertext(fehler) }}
+<form method="post">{{ teil.csrffeld() }}
+<input type="text" name="name" value="{{ ich.anmeldename }}" autocomplete="username" hidden>
+<div class="maske">
+<label for="alt">{{ 'Startpasswort' if ich.passwort_aendern else 'Bisheriges' }}</label><input id="alt" name="alt" type="password" autocomplete="current-password" required>
+<label for="neu">Neues</label><div><input id="neu" name="neu" type="password" autocomplete="new-password" minlength="10" maxlength="200" aria-describedby="pwhinweis" required><span id="pwhinweis" class="grau">Mindestens 10 Zeichen</span></div>
+<label for="neu2">Wiederholen</label><input id="neu2" name="neu2" type="password" autocomplete="new-password" required>
+</div>
+<div class="knoepfe"><button class="knopf haupt">Speichern</button></div>
+</form></section>
+{% endblock %}

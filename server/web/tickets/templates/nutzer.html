@@ -1,0 +1,15 @@
+{% extends "basis.html" %}
+{% set aktiv = 'Nutzer' %}
+{% block titel %}Nutzer{% endblock %}
+{% block inhalt %}
+<div class="spalte">Inhalt von "Nutzer"</div>
+<div class="tabelle vertieft"><table class="liste personen" role="table" aria-label="Nutzer">
+<thead role="rowgroup"><tr role="row">{% for s in ('Name', 'Anmeldename', 'Rolle', 'Zugang', 'Tickets', 'Angelegt') %}<th role="columnheader" scope="col"{% if s in ('Tickets', 'Angelegt') %} class="weg"{% endif %}>{{ s }}</th>{% endfor %}</tr></thead>
+<tbody role="rowgroup">{% for n in liste %}<tr role="row">
+<td role="cell" class="titel"><a href="{{ url_for('admin.nutzer_bearbeiten', nr=n.id) }}">{{ n.anzeigename }}</a></td>
+<td role="cell">{{ n.anmeldename }}</td><td role="cell">{{ ROLLEN[n.rolle] }}</td>
+<td role="cell">{% if not n.aktiv %}<span class="grau">deaktiviert</span>{% elif n.passwort_aendern %}Startpasswort offen{% else %}aktiv{% endif %}</td>
+<td role="cell" class="weg">{{ n.tickets }}</td><td role="cell" class="weg">{{ n.erstellt_am|datum }}</td></tr>
+{% endfor %}</tbody></table></div>
+<div class="fuss"><a class="knopf haupt rechts" href="{{ url_for('admin.nutzer_neu') }}">Nutzer anlegen</a></div>
+{% endblock %}

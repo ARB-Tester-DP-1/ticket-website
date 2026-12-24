@@ -1,0 +1,22 @@
+title: "[Frage] "
+labels: []
+body:
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      options: [Website, Installation, Aktualisierung, Gästenetz, Sicherung, Dokumentation, Sonstiges]
+    validations:
+      required: true
+  - type: textarea
+    id: frage
+    attributes:
+      label: Deine Frage
+      description: Was hast du vor, was hast du versucht, was ist passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: ausgabe
+    attributes:
+      label: Ausgabe / Fehlermeldung (optional)
+      render: text

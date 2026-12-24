@@ -1,0 +1,24 @@
+# Zugangsdaten – niemals committen
+.env
+*.key
+*.pem
+*.crt
+
+# Daten und Sicherungen
+/server/web/daten/
+/sicherungen/
+
+# Build
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Projektwebseite (MkDocs)
+_site_src/
+_site/

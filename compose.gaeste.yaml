@@ -1,0 +1,5 @@
+# Zusatz fuer das Gaestenetz, siehe docs/ANLEITUNG_GAESTENETZ.md
+services:
+  caddy:
+    ports:
+      - "${GAESTE_IP:?GAESTE_IP fehlt in .env}:8443:8443/tcp"

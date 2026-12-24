@@ -1,0 +1,24 @@
+{
+	admin off
+	# Port 80 wird nicht benoetigt
+	auto_https disable_redirects
+	# Aufrufe ueber die IP-Adresse senden keinen Namen, dann gilt dieses Zertifikat
+	default_sni {$TICKET_IP}
+	skip_install_trust
+	# Nur TCP ist freigegeben, daher kein HTTP/3
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$TICKET_ADRESSEN} {
+	# Eigene lokale CA, keine Verbindung zu externen Diensten
+	tls internal
+	# Grobe Obergrenze. Die genaue Pruefung mit Meldung erledigt die Anwendung.
+	request_body {
+		max_size 100MB
+	}
+	encode gzip
+	header -Server
+	reverse_proxy app:8000
+}

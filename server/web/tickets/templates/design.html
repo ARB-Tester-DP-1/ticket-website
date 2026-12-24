@@ -1,0 +1,13 @@
+{% extends "basis.html" %}{% import "teile.html" as teil with context %}
+{% set aktiv = 'Design' %}
+{% block titel %}Design{% endblock %}
+{% block inhalt %}
+<section class="gruppe schmal"><h2>Design</h2>
+<form method="post">{{ teil.csrffeld() }}
+<fieldset class="wahl"><legend class="nurvorlesen">Design</legend>
+{% for wert, name in DESIGNS.items() %}<label><input type="radio" name="design" value="{{ wert }}"{% if wert == design %} checked{% endif %}> {{ name }}</label>
+{% endfor %}</fieldset>
+<p class="grau">Gilt nur für das eigene Konto.</p>
+<div class="knoepfe"><button class="knopf haupt">Speichern</button></div>
+</form></section>
+{% endblock %}

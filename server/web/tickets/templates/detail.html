@@ -1,0 +1,77 @@
+{% extends "basis.html" %}{% import "teile.html" as teil with context %}
+{% set admin = ich.rolle == 'admin' %}
+{% block titel %}Ticket {{ t.id }}: {{ t.titel }}{% endblock %}
+{% macro wert(name) %}<span class="grau">{{ name }}</span><span class="wert">{{ caller() }}</span>{% endmacro %}
+{% block inhalt %}
+<section class="gruppe"><h2>Angaben</h2>
+{% if bereich == 'angaben' %}{{ teil.fehlertext(fehler) }}{% endif %}
+{% if admin %}
+<form method="post" action="{{ url_for('tickets.angaben', nr=t.id) }}">{{ teil.csrffeld() }}
+{% for feld in ('titel', 'status', 'prioritaet', 'kategorie_id') %}<input type="hidden" name="alt_{{ feld }}" value="{{ t[feld] }}">{% endfor %}
+<div class="maske titelzeile"><label for="ti">Titel</label><input id="ti" name="titel" value="{{ t.titel }}" maxlength="120" required></div>
+<div class="maske breit">
+<label for="s">Status</label><select id="s" name="status">{{ teil.optionen(STATUS, t.status) }}</select>
+{% call wert('Ersteller') %}{{ t.ersteller }}{% endcall %}
+<label for="p">Priorität</label><select id="p" name="prioritaet">{{ teil.optionen(PRIORITAETEN, t.prioritaet) }}</select>
+{% call wert('Erstellt') %}{{ t.erstellt_am|zeit }}{% endcall %}
+<label for="k">Kategorie</label><select id="k" name="kategorie">{{ teil.paare(kategorien, t.kategorie_id) }}</select>
+{% call wert('Geändert') %}{{ t.geaendert_am|zeit }}{% endcall %}
+{% if t.bestaetigt_am %}{% call wert('Bestätigt') %}{{ t.bestaetigt_am|zeit }}{% endcall %}{% endif %}
+</div>
+<div class="knoepfe"><button class="knopf">Speichern</button></div>
+</form>
+{% else %}
+<div class="maske breit">
+{% call wert('Status') %}{{ teil.status(t.status) }}{% endcall %}
+{% call wert('Ersteller') %}{{ t.ersteller }}{% endcall %}
+{% call wert('Priorität') %}{{ teil.prio(t.prioritaet) }}{% endcall %}
+{% call wert('Erstellt') %}{{ t.erstellt_am|zeit }}{% endcall %}
+{% call wert('Kategorie') %}{{ t.kategorie }}{% endcall %}
+{% call wert('Geändert') %}{{ t.geaendert_am|zeit }}{% endcall %}
+{% if t.bestaetigt_am %}{% call wert('Bestätigt') %}{{ t.bestaetigt_am|zeit }}{% endcall %}{% endif %}
+</div>
+{% endif %}
+{% if ist_ersteller and not t.bestaetigt_am and (not admin or t.status == 'erledigt') %}
+<form class="knoepfe" method="post" action="{{ url_for('tickets.abschluss', nr=t.id) }}">{{ teil.csrffeld() }}
+<button class="knopf" name="aktion" value="erledigt">Als erledigt bestätigen</button>
+{% if t.status == 'erledigt' %}<button class="knopf" name="aktion" value="besteht">Problem besteht weiter</button>{% endif %}
+</form>
+{% endif %}
+</section>
+<section class="gruppe"><h2>Beschreibung</h2><div class="vertieft lesen">
+<p class="text">{{ t.beschreibung }}</p>{{ teil.bildliste(anhaenge.get(none)) }}</div></section>
+{% if verlauf %}
+<section class="gruppe"><h2>Verlauf</h2><div class="vertieft">
+{% for v in verlauf %}{% if v.art == 'kommentar' %}
+<article class="eintrag"><strong>{{ v.name }}</strong> <span class="grau">{{ v.erstellt_am|zeit }}</span><p class="text">{{ v.text }}</p>{{ teil.bildliste(anhaenge.get(v.id)) }}</article>
+{% else %}
+<div class="eintrag grau">{{ v.erstellt_am|zeit }} {{ v.name }} - {{ v.feld }}: {% if v.alt %}{{ v.alt }} → {% endif %}{{ v.neu }}</div>
+{% endif %}{% endfor %}
+</div></section>
+{% endif %}
+<section class="gruppe" id="antwort"><h2>Antwort</h2>
+{% if darf_antworten %}
+{% if bereich == 'antwort' %}{{ teil.fehlertext(fehler) }}{% endif %}
+<form method="post" enctype="multipart/form-data" action="{{ url_for('tickets.antwort', nr=t.id) }}">{{ teil.csrffeld() }}
+<div class="maske antwort">
+<label class="oben" for="t">Nachricht</label><textarea id="t" name="text" maxlength="5000" required>
+{{ f.text if bereich == 'antwort' }}</textarea>
+{{ teil.bildfeld() }}
+{% if admin %}<label for="n">Status danach</label><select id="n" name="status"><option value="">unverändert</option>{{ teil.optionen(STATUS, f.status if bereich == 'antwort') }}</select>{% endif %}
+</div>
+<div class="knoepfe"><button class="knopf haupt">Antwort senden</button></div>
+</form>
+{% else %}<p>Das Ticket ist abgeschlossen. Bei einem neuen Problem bitte ein <a href="{{ url_for('tickets.neu') }}">neues Ticket</a> erstellen.</p>{% endif %}
+</section>
+{% if admin %}
+<section class="gruppe intern"><h2>Interne Notizen (nur für Admin sichtbar)</h2>
+{% if notizen %}<div class="vertieft">{% for n in notizen %}<article class="eintrag"><strong>{{ n.name }}</strong> <span class="grau">{{ n.erstellt_am|zeit }}</span><p class="text">{{ n.text }}</p></article>{% endfor %}</div>{% endif %}
+{% if bereich == 'notiz' %}{{ teil.fehlertext(fehler) }}{% endif %}
+<form method="post" action="{{ url_for('tickets.notiz', nr=t.id) }}">{{ teil.csrffeld() }}
+<div class="maske antwort"><label class="oben" for="i">Neue Notiz</label><textarea id="i" name="notiz" maxlength="5000" required>
+{{ f.notiz if bereich == 'notiz' }}</textarea></div>
+<div class="knoepfe"><button class="knopf">Notiz speichern</button></div></form></section>
+{% endif %}
+<div class="fuss"><a class="knopf rechts" href="{{ url_for('tickets.liste') }}">Zurück zur Liste</a></div>
+{% endblock %}
+{% block status %}Ticket {{ t.id }}{% endblock %}

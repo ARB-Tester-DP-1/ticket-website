@@ -1,0 +1,26 @@
+{% extends "basis.html" %}{% import "teile.html" as teil with context %}
+{% set aktiv = 'Nutzer' %}{% set selbst = n.id == ich.id %}
+{% block titel %}Nutzer {{ n.anzeigename }}{% endblock %}
+{% block inhalt %}
+<section class="gruppe schmal"><h2>Nutzer</h2>
+{{ teil.fehlertext(fehler) }}
+<form method="post">{{ teil.csrffeld() }}
+<div class="maske">
+<span class="grau">Anmeldename</span><span class="wert">{{ n.anmeldename }}</span>
+<label for="z">Name</label><input id="z" name="anzeigename" value="{{ n.anzeigename }}" maxlength="50" autocomplete="off" required>
+{% if selbst %}
+<span class="grau">Rolle</span><span class="wert">{{ ROLLEN[n.rolle] }}</span>
+{% else %}
+<label for="r">Rolle</label><select id="r" name="rolle">{{ teil.paare(ROLLEN.items(), n.rolle) }}</select>
+<span>Zugang</span><label class="haken"><input type="checkbox" name="aktiv" value="1"{% if n.aktiv %} checked{% endif %}> aktiv</label>
+{% endif %}
+</div>
+<div class="knoepfe"><button class="knopf haupt">Speichern</button><a class="knopf" href="{{ url_for('admin.nutzer') }}">Abbrechen</a></div>
+</form></section>
+{% if not selbst %}
+<section class="gruppe schmal"><h2>Passwort vergessen</h2>
+<p>Das bisherige Passwort wird ungültig und der Nutzer überall abgemeldet.</p>
+<form method="post" action="{{ url_for('admin.neues_startpasswort', nr=n.id) }}">{{ teil.csrffeld() }}
+<button class="knopf">Neues Startpasswort erzeugen</button></form></section>
+{% endif %}
+{% endblock %}

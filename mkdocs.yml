@@ -1,0 +1,74 @@
+site_name: IT-Tickets
+site_description: Ticketsystem für das Heimnetz auf dem Raspberry Pi
+site_url: https://arb-tester-dp-1.github.io/ticket-website/
+repo_url: https://github.com/ARB-Tester-DP-1/ticket-website
+repo_name: ARB-Tester-DP-1/ticket-website
+edit_uri: blob/main/docs/wiki/
+docs_dir: _site_src
+site_dir: _site
+
+theme:
+  name: material
+  language: de
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: blue
+      toggle: { icon: material/weather-night, name: Dunkles Design }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: blue
+      toggle: { icon: material/weather-sunny, name: Helles Design }
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search:
+      lang: de
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Start: index.md
+  - Grundlagen:
+      - Architektur: Architektur.md
+      - Schnellstart: Schnellstart.md
+      - Lokal testen: LOKAL_TESTEN.md
+      - Bedienung: Bedienung.md
+  - Anleitungen:
+      - Installation: ANLEITUNG.md
+      - Automatische Aktualisierung: ANLEITUNG_AUTOUPDATE.md
+      - Gästenetz: ANLEITUNG_GAESTENETZ.md
+  - Software:
+      - Website: Website.md
+      - Datenbank: Datenbank.md
+      - Tests und CI: Tests-und-CI.md
+  - Betrieb:
+      - Sicherung: Sicherung.md
+      - Sicherheit: Sicherheit.md
+      - Fehlersuche: Fehlersuche.md
+  - Projekt:
+      - Roadmap: Roadmap.md
+      - Mitwirken: Mitwirken.md
+      - FAQ: FAQ.md
