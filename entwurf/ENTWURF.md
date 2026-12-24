@@ -54,16 +54,16 @@ Fremde Tickets liefern "Nicht gefunden", damit ihre Existenz nicht erkennbar ist
 
 ## Aufbau der Oberfläche
 
-Vorbild: Windows 95, Aufteilung wie im Explorer.
+Vorbild: Windows XP, Aufteilung wie im Explorer. Zur Wahl steht auch die frühere Windows-95-Fassung.
+Beide nutzen dasselbe HTML; nur der Ordner mit CSS und Symbolen unterscheidet sich (`xp/`, `win95/`).
 
-- Graue Flächen, dunkelblaue einfarbige Titelleiste, erhabene Schaltflächen, vertiefte Felder. Die Kanten bestehen nur aus Rahmenlinien, ohne Farbverläufe und Schatten.
-- Unter der Titelleiste eine Menüzeile, links der Ordnerbaum, rechts der Inhalt, unten die Statusleiste.
-- Der Baum enthält Aktionen, Ticketlisten mit Zählern je Status und (nur Admin) die Verwaltung.
+- Blaue Titelleiste, beige Flächen, links der blaue Aufgabenbereich mit Kästen, rechts der Inhalt, unten die Statusleiste.
+- Alle Flächen einfarbig, ohne Farbverläufe und Schlagschatten.
+- Der Aufgabenbereich enthält Aktionen, Ticketlisten mit Zählern je Status und (nur Admin) die Verwaltung.
 - Tabelle mit feinen Linien, Sortierung über die Spaltenköpfe.
 - Detailseite als Maske mit Gruppenrahmen.
-- Einfache Pixel-Symbole aus eigenen SVG-Dateien.
 - Nur bedienbare Elemente: keine Fensterknöpfe, kein Startmenü.
-- Am Handy öffnet "Menü" den Baum, die Tabelle wird zur Liste, Schaltflächen sind mindestens 44 px hoch. Funktioniert ohne JavaScript.
+- Am Handy öffnet "Menü" den Aufgabenbereich, die Tabelle wird zur Liste, Schaltflächen sind mindestens 44 px hoch. Funktioniert ohne JavaScript.
 
 ## Regeln
 

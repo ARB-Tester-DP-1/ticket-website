@@ -15,7 +15,7 @@ p { margin:0 0 8px; }
 .knopf, .liste th, input::file-selector-button { border:2px solid; border-color:var(--hell) var(--dunkel) var(--dunkel) var(--hell); background-color:var(--silber); }
 input, select, textarea, .vertieft { border:2px solid; border-color:var(--mittel) var(--hell) var(--hell) var(--mittel); background-color:#fff; }
 
-.titel95 { background:var(--navy); color:#fff; font-size:1rem; font-weight:700; margin:0; padding:5px 8px 5px 30px; background-image:url(ticket.svg); background-repeat:no-repeat; background-position:7px 7px; overflow-wrap:anywhere; }
+.titelleiste { background:var(--navy); color:#fff; font-size:1rem; font-weight:700; margin:0; padding:5px 8px 5px 30px; background-image:url(ticket.svg); background-repeat:no-repeat; background-position:7px 7px; overflow-wrap:anywhere; }
 .menue { display:flex; flex-wrap:wrap; padding:2px; border-bottom:1px solid var(--mittel); }
 .menue a, .menue button { color:var(--text); background:none; border:0; font:inherit; text-decoration:none; padding:10px; min-height:44px; cursor:pointer; }
 .menue a:hover, .menue button:hover { background:var(--navy); color:#fff; }
@@ -84,14 +84,14 @@ table.liste { width:100%; border-collapse:separate; border-spacing:0; display:bl
 @media (max-width:899px) { .maske.antwort { grid-template-columns:minmax(0,1fr); } }
 @media (min-width:900px) {
   body { font-size:14px; display:grid; grid-template:"titel titel" auto "menue menue" auto "baum haupt" 1fr "status status" auto / 270px minmax(0,1fr); column-gap:5px; }
-  .titel95 { grid-area:titel; padding-block:3px; background-position:7px 4px; }
+  .titelleiste { grid-area:titel; padding-block:3px; background-position:7px 4px; }
   .menue { grid-area:menue; } .menue a, .menue button { min-height:0; padding:3px 9px; }
   .menue .menuelink, .baum .zu, .nur-handy { display:none; }
   .baum, .baum:target { grid-area:baum; display:flex; flex-direction:column; }
   .baum .vertieft { flex:1; }
   .baum .ordner, .baum li a { padding-block:2px; }
   .spalte { padding:2px 8px; }
-  .titel95, .spalte, .gruppe > h2 { font-size:inherit; }
+  .titelleiste, .spalte, .gruppe > h2 { font-size:inherit; }
   main { grid-area:haupt; display:flex; flex-direction:column; }
   main > .tabelle { flex:1; }
   .statuszeile { grid-area:status; } .statuszeile span:first-child { flex-grow:4; }
