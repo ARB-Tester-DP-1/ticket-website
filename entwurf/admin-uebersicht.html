@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickets - IT-Tickets</title>
+<title>Nicht erledigt - IT-Tickets</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
-<header class="kopf"><a class="menuelink" href="#menue">Menü</a><strong>IT-Tickets</strong><button type="button" class="rechts">Abmelden</button></header>
-<nav id="menue" class="baum fenster" aria-label="Navigation">
-<div class="leiste">Navigation</div>
-<ul>
+<h1 class="titel95">IT-Tickets - Nicht erledigt</h1>
+<header class="menue"><a class="menuelink" href="#menue">Menü</a><a href="#">Neues Ticket</a><button type="button">Abmelden</button></header>
+<nav id="menue" class="baum" aria-label="Navigation">
+<div class="spalte">Alle Ordner</div>
+<div class="vertieft"><ul>
 <li><span class="ordner">Aktionen</span>
 <ul>
 <li><a class="i-neu" href="#">Neues Ticket</a></li>
@@ -35,11 +36,11 @@
 <ul>
 <li><a class="i-person" href="#">Passwort ändern</a></li>
 </ul></li>
-</ul>
-<a class="zu" href="#inhalt">Menü schließen</a>
+</ul></div>
+<a class="zu knopf" href="#inhalt">Menü schließen</a>
 </nav>
-<main id="inhalt"><div class="fenster">
-<h1 class="leiste">Tickets: Nicht erledigt [1 - 6 / 6]</h1>
+<main id="inhalt">
+<div class="spalte">Inhalt von "Nicht erledigt"</div>
 <form class="filter">
 <div class="breit"><label for="q">Suche</label><input id="q" type="search"></div>
 <div><label for="k">Kategorie</label><select id="k"><option>Alle</option><option>Netzwerk</option><option>Computer</option><option>Drucker</option><option>Smart Home</option><option>Sonstiges</option></select></div>
@@ -48,7 +49,7 @@
 <div class="nur-handy"><label for="so">Sortierung</label><select id="so"><option>Letzte Änderung</option><option>Erstellt</option><option>Priorität</option><option>Status</option><option>Nummer</option></select></div>
 <div><button type="button" class="knopf">Anwenden</button></div>
 </form>
-<table class="liste">
+<div class="tabelle vertieft"><table class="liste">
 <thead><tr><th scope="col"><a href="#">Nr.</a></th><th scope="col"><a href="#">Titel</a></th><th scope="col"><a href="#">Status</a></th><th scope="col"><a href="#">Priorität</a></th><th scope="col"><a href="#">Kategorie</a></th><th scope="col"><a href="#">Ersteller</a></th><th scope="col"><a href="#">Erstellt</a></th><th scope="col" aria-sort="descending"><a href="#">Letzte Änderung</a> ↓</th></tr></thead>
 <tbody>
 <tr class="neu">
@@ -112,9 +113,9 @@
 <td>16.12.2026 08:51</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="fuss"><button type="button" class="knopf" disabled>Zurück</button><span>Seite 1 von 1</span><button type="button" class="knopf" disabled>Weiter</button><a class="knopf haupt rechts" href="#">Neues Ticket</a></div>
-</div></main>
-<footer class="statuszeile">2 ungelesen | Benutzer: <strong>Admin</strong></footer>
+</main>
+<footer class="statuszeile"><span>6 Tickets, 2 ungelesen</span><span>Benutzer: Admin</span></footer>
 </body>
 </html>

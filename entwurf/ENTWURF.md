@@ -54,14 +54,16 @@ Fremde Tickets liefern "Nicht gefunden", damit ihre Existenz nicht erkennbar ist
 
 ## Aufbau der Oberfläche
 
-Vorbild: klassisches Verwaltungsprogramm mit Navigationsbaum.
+Vorbild: Windows 95, Aufteilung wie im Explorer.
 
-- Kopfzeile mit Programmname und Abmelden, darunter links der Baum, rechts das Arbeitsfenster mit Titelleiste.
+- Graue Flächen, dunkelblaue einfarbige Titelleiste, erhabene Schaltflächen, vertiefte Felder. Die Kanten bestehen nur aus Rahmenlinien, ohne Farbverläufe und Schatten.
+- Unter der Titelleiste eine Menüzeile, links der Ordnerbaum, rechts der Inhalt, unten die Statusleiste.
 - Der Baum enthält Aktionen, Ticketlisten mit Zählern je Status und (nur Admin) die Verwaltung.
-- Tabelle mit Gitterlinien und abwechselnd hellgelben Zeilen, Sortierung über den Tabellenkopf.
-- Fußleiste mit Seitenwahl und Schaltflächen, darunter eine Statuszeile mit dem angemeldeten Benutzer.
-- Einfache, einfarbige Symbole aus eigenen SVG-Dateien. Keine Farbverläufe, Schatten oder Diagramme.
-- Am Handy öffnet "Menü" den Baum, die Tabelle wird zur Liste. Funktioniert ohne JavaScript.
+- Tabelle mit feinen Linien, Sortierung über die Spaltenköpfe.
+- Detailseite als Maske mit Gruppenrahmen.
+- Einfache Pixel-Symbole aus eigenen SVG-Dateien.
+- Nur bedienbare Elemente: keine Fensterknöpfe, kein Startmenü.
+- Am Handy öffnet "Menü" den Baum, die Tabelle wird zur Liste, Schaltflächen sind mindestens 44 px hoch. Funktioniert ohne JavaScript.
 
 ## Regeln
 
