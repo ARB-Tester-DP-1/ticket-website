@@ -22,7 +22,7 @@ Kurz und zum Weitergeben: [Kurzanleitung für Nutzer](https://github.com/ARB-Tes
 4. Der Nutzer kann ein eigenes Ticket auch selbst als erledigt bestätigen.
 5. Nach der Bestätigung kann der Nutzer nicht mehr antworten. Der Admin kann das Ticket wieder öffnen.
 6. Startpasswörter erzeugt das System zufällig und zeigt sie einmal an. Das erste Admin-Konto entsteht per Befehl auf dem Pi.
-7. Nach 5 Fehlversuchen ist die Anmeldung für dieses Konto von dieser IP-Adresse 15 Minuten gesperrt. So kann ein Gast den Admin nicht aussperren. Zusätzlich gilt eine Obergrenze je IP-Adresse.
+7. Nach 5 Fehlversuchen ist die Anmeldung für dieses Konto von dieser IP-Adresse 15 Minuten gesperrt. Zusätzlich gilt eine Obergrenze je IP-Adresse. Nach 30 Fehlversuchen für ein Konto in 24 Stunden, egal von wo, kommt es nur noch in Browsern hinein, in denen es sich schon einmal angemeldet hat. Ein Gast kann den Admin also nicht von dessen eigenen Geräten aussperren, wohl aber bis zu 24 Stunden von einem **neuen** Browser.
 8. Höchstens 5 Bilder je Beitrag (JPG, PNG, WebP), je bis 5 MB. Bildpunkte: JPG bis 120 Millionen; PNG, WebP und JPG mit mehreren Durchgängen ("progressiv") bis 25 Millionen.
 
 ## Design wählen

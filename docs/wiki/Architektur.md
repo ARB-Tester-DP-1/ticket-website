@@ -12,7 +12,7 @@ flowchart LR
     end
 ```
 
-Nur `caddy` veröffentlicht einen Port. `app` hat keinen Zugang zum Internet oder Heimnetz. Ohne Vorwissen erklärt: [So funktioniert es](So-funktioniert-es.md).
+Nur `caddy` veröffentlicht einen Port. `app` hat keinen Zugang zum Internet oder Heimnetz, erreicht aber [Dienste auf dem Pi selbst](Sicherheit.md#zu-beachten). Ohne Vorwissen erklärt: [So funktioniert es](So-funktioniert-es.md).
 
 ## Zugänge
 

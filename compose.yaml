@@ -9,7 +9,7 @@ services:
       TICKETS_ZEITZONE: ${TICKET_ZEITZONE:-Europe/Berlin}
     volumes:
       - daten:/daten
-    networks: [intern]          # kein Zugang zum Heimnetz oder Internet
+    networks: [intern]          # kein Zugang zum Heimnetz oder Internet, siehe docs/wiki/Sicherheit.md
     read_only: true
     tmpfs: ["/tmp:size=128m"]
     # Schuetzt Pi-hole und den Rest eines Pi mit 1 GB: Wird es zu viel, startet nur der Prozess

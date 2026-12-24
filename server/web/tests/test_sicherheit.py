@@ -26,6 +26,17 @@ def test_sperre_endet_nach_15_minuten(gast, sql):
     assert gast.anmelden("anna").status_code == 302
 
 
+def test_meldung_nennt_keine_falsche_dauer(app, gast, sql):
+    """Nach 30 Versuchen gilt die Sperre bis zu 24 Stunden, nicht 15 Minuten."""
+    for _ in range(anmeldung.VERSUCHE_GESAMT // anmeldung.VERSUCHE_JE_KONTO):
+        for _ in range(anmeldung.VERSUCHE_JE_KONTO):
+            assert gast.anmelden("anna", "falsch").status_code == 401
+        sql("UPDATE anmeldeversuche SET zeitpunkt = ?", anmeldung.jetzt(-anmeldung.SPERRDAUER))
+    antwort = Browser(app, ip="192.168.178.99").anmelden("anna")
+    assert antwort.status_code == 429
+    assert "Zu viele Fehlversuche" in antwort.text and "15 Minuten" not in antwort.text
+
+
 def test_sperre_je_ip_ueber_viele_namen(gast):
     for i in range(20):
         assert gast.anmelden(f"name{i}", "falsch").status_code == 401

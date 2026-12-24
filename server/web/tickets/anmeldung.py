@@ -27,6 +27,8 @@ VERSUCHE_JE_IP = 20     # ueber alle Namen
 # einmal angemeldet haben: So kann niemand einen Nutzer von seinem eigenen Geraet aussperren.
 VERSUCHE_GESAMT = 30
 FENSTER_GESAMT = timedelta(hours=24)
+# Ohne Dauer: je nach Grenze sind es bis zu 15 Minuten oder bis zu 24 Stunden
+ZU_VIELE_VERSUCHE = "Zu viele Fehlversuche. Bitte später erneut versuchen. Hilft das nicht, den Admin fragen."
 FRIST_CODE = timedelta(minutes=10)
 GERAETEDAUER = timedelta(days=365)
 
@@ -225,7 +227,7 @@ def anmelden():
         name = request.form.get("anmeldename", "").strip().lower()[:100]
         ip = request.remote_addr or ""
         if not _versuch_buchen(name, ip):
-            fehler, code = "Zu viele Fehlversuche. Bitte in 15 Minuten erneut versuchen.", 429
+            fehler, code = ZU_VIELE_VERSUCHE, 429
         else:
             nutzer = eine("SELECT * FROM nutzer WHERE anmeldename = ?", name)
             stimmt = passwort_stimmt(nutzer["passwort_hash"] if nutzer else LEERER_HASH,
@@ -289,7 +291,7 @@ def zwei_faktor():
         try:
             versuch = (ich["anmeldename"], request.remote_addr or "")
             if not _versuch_buchen(*versuch):
-                raise Eingabefehler("Zu viele Fehlversuche. Bitte in 15 Minuten erneut versuchen.")
+                raise Eingabefehler(ZU_VIELE_VERSUCHE)
             zeile = eine("SELECT passwort_hash FROM nutzer WHERE id = ?", ich["id"])
             if not passwort_stimmt(zeile["passwort_hash"], request.form.get("passwort", "")):
                 raise Eingabefehler("Das Passwort ist falsch.")
@@ -329,7 +331,7 @@ def passwort():
             # Gleiche Sperre wie bei der Anmeldung
             schluessel = (g.nutzer["anmeldename"], request.remote_addr or "")
             if not _versuch_buchen(*schluessel):
-                raise Eingabefehler("Zu viele Fehlversuche. Bitte in 15 Minuten erneut versuchen.")
+                raise Eingabefehler(ZU_VIELE_VERSUCHE)
             zeile = eine("SELECT passwort_hash FROM nutzer WHERE id = ?", g.nutzer["id"])
             if not passwort_stimmt(zeile["passwort_hash"], alt):
                 raise Eingabefehler("Das bisherige Passwort ist falsch.")

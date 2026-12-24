@@ -63,6 +63,8 @@ jobs:
         run: |
           TICKET_DOMAIN=tickets.example.org COMPOSE_FILE=compose.yaml:compose.internet.yaml \
             docker compose run --rm --no-deps -T caddy caddy validate --config /etc/caddy/Caddyfile
+      - name: Gästenetz bleibt ohne Firewall getrennt
+        run: .github/scripts/gaestenetz_pruefen.sh
       - name: Protokoll
         if: failure()
         run: docker compose logs

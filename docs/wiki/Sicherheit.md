@@ -13,7 +13,7 @@
 | SQL-Injection | nur Abfragen mit Platzhaltern |
 | Uploads | nur JPG, PNG und WebP bis 5 MB; Inhalt wird geprüft und neu gespeichert, Standortdaten entfallen |
 | Arbeitsspeicher | Bilder mit zu vielen Bildpunkten werden abgelehnt; `app` darf höchstens 640 MB belegen, bei mehr startet nur die Anwendung neu |
-| Container | ohne Root, Dateisystem schreibgeschützt; `app` ohne Internetzugang |
+| Container | Dateisystem schreibgeschützt, keine Sonderrechte (`cap_drop: ALL`, `no-new-privileges`). `app` läuft ohne Root und ohne Internetzugang. `caddy` läuft als Root im Container, darf aber zusätzlich nur Ports unter 1024 öffnen |
 | Aktualisierung | Basis-Images werden wöchentlich erneuert, Python-Pakete sind mit Prüfsummen festgelegt, neue Versionen meldet Dependabot |
 | Suchmaschinen | per `X-Robots-Tag` ausgeschlossen |
 | Netz | nur Port 8443 an einer festen Adresse; Gäste erreichen über die Firewall nichts anderes |
@@ -24,5 +24,6 @@
 - **Deploy-Key:** Der Schlüssel auf dem Pi darf nur lesen und gilt nur für dieses Repository.
 - **Stammzertifikat:** Wer es installiert, vertraut der CA auf dem Pi. Ihr Schlüssel liegt im Volume `ittickets_caddy`.
 - **Sicherungen** sind nicht verschlüsselt und enthalten alle Tickets, Passwort-Hashes und die Schlüssel der Zwei-Faktor-Anmeldung.
+- **`app` und der Pi:** `app` erreicht weder Internet noch Heimnetz, wohl aber über die Gateway-Adresse des Docker-Netzes Dienste auf dem Pi selbst, die auf allen Adressen lauschen, zum Beispiel SSH oder Pi-hole. Nach einer Lücke in der Anwendung stünden diese Dienste offen, sie brauchen deshalb eigene, gute Passwörter oder Schlüssel.
 - **Internet:** Mit Portfreigabe ist die Anmeldeseite für jeden sichtbar. Eine Lücke im System wäre dann von außen ausnutzbar, und der Pi steht im Heimnetz.
 - **HSTS** gilt nur für die öffentliche Adresse. Im Heimnetz ist es aus, weil sich die Zertifikatswarnung der lokalen CA sonst nicht bestätigen ließe.
