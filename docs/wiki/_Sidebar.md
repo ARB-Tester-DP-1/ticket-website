@@ -9,6 +9,7 @@
 - [Lokal testen](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/LOKAL_TESTEN.md)
 - [Installation](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG.md)
 - [Aktualisierung](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_AUTOUPDATE.md)
+- [Internet](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_INTERNET.md)
 - [Gästenetz](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_GAESTENETZ.md)
 
 **Software**

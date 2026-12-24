@@ -50,6 +50,10 @@ jobs:
           docker compose exec -T app flask testdaten > /dev/null
           betrieb/sicherung.sh
           betrieb/wiederherstellen.sh sicherungen/tickets-*.tar.gz
+      - name: Konfiguration für den Zugang aus dem Internet
+        run: |
+          TICKET_DOMAIN=tickets.example.org COMPOSE_FILE=compose.yaml:compose.internet.yaml \
+            docker compose run --rm --no-deps -T caddy caddy validate --config /etc/caddy/Caddyfile
       - name: Protokoll
         if: failure()
         run: docker compose logs

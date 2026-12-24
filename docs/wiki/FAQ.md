@@ -1,7 +1,7 @@
 # FAQ
 
 **Kann ich von unterwegs zugreifen?**
-Nicht direkt, und eine Portfreigabe ist nicht vorgesehen. Über das VPN der FRITZ!Box (WireGuard) geht es wie zu Hause.
+Ja, über das VPN der FRITZ!Box (WireGuard) oder über eine öffentliche Adresse, siehe [Zugang aus dem Internet](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_INTERNET.md).
 
 **Stört das Pi-hole?**
 Nein. Verwendet wird nur Port 8443. Die Einstellungen von Pi-hole werden nicht angefasst.

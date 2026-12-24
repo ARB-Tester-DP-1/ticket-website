@@ -15,7 +15,7 @@ def png():
 
 def test_jede_seite_verlangt_anmeldung(app, gast):
     """Prueft alle Adressen der Anwendung, auch kuenftig hinzukommende."""
-    offen = {"static", "gesund", "anmeldung.anmelden"}
+    offen = {"static", "gesund", "anmeldung.anmelden", "anmeldung.code"}
     for regel in app.url_map.iter_rules():
         if regel.endpoint in offen:
             continue
@@ -96,6 +96,8 @@ def test_entzogene_rechte_wirken_sofort(chef, anna, bernd, sql):
     assert anna.anmelden("anna").status_code == 401
     # Rolle wird bei jeder Anfrage neu gelesen
     chef.post("/admin/nutzer/3", {"anzeigename": "Bernd", "rolle": "admin", "aktiv": "1"})
+    assert bernd.get("/admin/nutzer").headers["Location"] == "/zwei-faktor"
+    sql("INSERT INTO zwei_faktor (nutzer_id, geheimnis, aktiv) VALUES (3, 'A', 1)")
     assert bernd.get("/admin/nutzer").status_code == 200
     chef.post("/admin/nutzer/3", {"anzeigename": "Bernd", "rolle": "nutzer", "aktiv": "1"})
     assert bernd.get("/admin/nutzer").status_code == 403

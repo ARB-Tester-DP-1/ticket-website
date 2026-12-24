@@ -16,6 +16,9 @@ docker compose logs --tail 50
 | Zertifikatsfehler trotz installiertem Stammzertifikat | die aufgerufene Adresse fehlt in `TICKET_ADRESSEN` |
 | Anmeldung gesperrt | 15 Minuten warten oder Passwort zurücksetzen |
 | Admin-Passwort vergessen | `docker compose exec app flask passwort-zuruecksetzen NAME` |
+| Handy mit Authenticator verloren | mit Ersatzcode anmelden. Nutzer: der Admin entfernt sie unter "Nutzer". Admin: `docker compose exec app flask zwei-faktor-entfernen NAME` |
+| "Der Code ist falsch oder abgelaufen" | Uhrzeit von Handy und Pi prüfen (`timedatectl`), sie dürfen höchstens 30 Sekunden abweichen |
+| Seite von außen nicht erreichbar | [Zugang aus dem Internet](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_INTERNET.md#wenn-es-nicht-klappt) |
 | Gast erreicht die Seite nicht | [Gästenetz](https://github.com/ARB-Tester-DP-1/ticket-website/blob/main/docs/ANLEITUNG_GAESTENETZ.md), Schritte 4 und 5 |
 
 ## Aktualisierung

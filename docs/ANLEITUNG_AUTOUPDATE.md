@@ -10,6 +10,8 @@ dev  ──Pull Request──>  main  ──Prüfungen bestanden──>  pi  <�
 
 Der Pi holt sich den Stand selbst ab. GitHub braucht keinen Zugang zum Heimnetz, eine Portfreigabe ist nicht nötig. Der Pi verbindet sich dafür mit GitHub, Docker Hub und PyPI.
 
+Einmal pro Woche erneuert der Pi außerdem die Basis-Images (Python, Caddy), damit Sicherheitsupdates auch ohne Änderung am Projekt ankommen. Neue Versionen der Python-Pakete meldet Dependabot als Pull Request nach `dev`.
+
 Bei jeder Aktualisierung werden zuerst die Daten nach `sicherungen/vor-update/` gesichert. Startet der neue Stand nicht, läuft danach wieder der bisherige, und dieser Stand wird nicht erneut versucht.
 
 ## Einrichtung

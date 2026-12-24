@@ -68,7 +68,7 @@ def create_app(einstellungen=None):
             "STATUS": STATUS,
             "PRIORITAETEN": PRIORITAETEN,
         }
-        if nutzer and not nutzer["passwort_aendern"]:
+        if nutzer and not anmeldung.eingeschraenkt():
             werte["zaehler"] = ticketseiten.zaehler()
         return werte
 
@@ -95,6 +95,7 @@ def create_app(einstellungen=None):
         )
         antwort.headers["X-Content-Type-Options"] = "nosniff"
         antwort.headers["Referrer-Policy"] = "same-origin"
+        antwort.headers["X-Robots-Tag"] = "noindex, nofollow"
         if antwort.mimetype == "text/html":
             antwort.headers["Cache-Control"] = "no-store"
         return antwort

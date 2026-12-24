@@ -37,7 +37,9 @@ Nach außen ist nur Port **8443** auf der angegebenen IP-Adresse offen. Die Port
 
 7. `https://<IP-Adresse>:8443` öffnen und anmelden. Weitere Nutzer unter "Nutzer anlegen" einrichten.
 
-**Keine Portfreigabe** in der FRITZ!Box für Port 8443 anlegen.
+   Beim ersten Mal ein eigenes Passwort wählen und die Zwei-Faktor-Anmeldung einrichten (Pflicht für Admins). Die Ersatzcodes sicher aufbewahren.
+
+**Keine Portfreigabe** anlegen. Soll die Seite von außen erreichbar sein, zuerst [ANLEITUNG_INTERNET](ANLEITUNG_INTERNET.md) lesen.
 
 ### Zertifikat
 
@@ -73,4 +75,5 @@ docker compose up -d
 
 - [Automatische Aktualisierung](ANLEITUNG_AUTOUPDATE.md) einschalten
 - [Tägliche Sicherung](wiki/Sicherung.md) einrichten
+- [Zugang aus dem Internet](ANLEITUNG_INTERNET.md) (optional)
 - [Gästenetz](ANLEITUNG_GAESTENETZ.md) anbinden (optional)

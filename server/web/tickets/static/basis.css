@@ -125,3 +125,8 @@ code.wert { font:700 1.1rem/1.4 Consolas,"Courier New",monospace; user-select:al
 }
 /* Schmale Fenster und Tablets: Kategorie und Erstelldatum stehen auf der Detailseite */
 @media (min-width:900px) and (max-width:1099px) { .liste .weg { display:none; } }
+
+/* Zwei-Faktor-Anmeldung */
+.qr svg { display:block; max-width:100%; height:auto; }
+.codes { columns:2; list-style:none; margin:8px 0; padding:0; }
+.codes li { padding:3px 0; }

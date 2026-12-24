@@ -1,13 +1,21 @@
 import re
+import time
 
 import pytest
 
-from tickets import create_app
+from tickets import create_app, zweifaktor
 from tickets.anmeldung import hasher
 from tickets.db import db, jetzt
 
 PASSWORT = "Richtig-Pferd-42"
 HASH = hasher.hash(PASSWORT)
+
+
+GEHEIMNIS = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
+
+
+def code(versatz=0, geheimnis=GEHEIMNIS):
+    return zweifaktor.einmalcode(geheimnis, int(time.time()) // 30 + versatz)
 
 
 class Browser:
@@ -41,6 +49,7 @@ def app(tmp_path):
             db().execute("""INSERT INTO nutzer (id, anmeldename, anzeigename, passwort_hash, rolle,
                             passwort_aendern, erstellt_am) VALUES (?, ?, ?, ?, ?, 0, ?)""",
                          (nr, name, name.title(), HASH, rolle, jetzt()))
+        db().execute("INSERT INTO zwei_faktor (nutzer_id, geheimnis, aktiv) VALUES (1, ?, 1)", (GEHEIMNIS,))
     return app
 
 
@@ -54,7 +63,13 @@ def sql(app):
 
 def _angemeldet(app, name):
     b = Browser(app)
-    assert b.anmelden(name).headers["Location"] == "/tickets"
+    antwort = b.anmelden(name)
+    if name == "chef":
+        assert antwort.headers["Location"] == "/anmelden/code"
+        with app.app_context():  # Tests melden sich mehrfach im selben Zeitfenster an
+            db().execute("UPDATE zwei_faktor SET letzter_schritt = 0")
+        antwort = b.post("/anmelden/code", {"code": code()}, csrf=b.token("/anmelden/code"))
+    assert antwort.headers["Location"] == "/tickets"
     return b
 
 

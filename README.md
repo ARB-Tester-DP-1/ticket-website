@@ -7,7 +7,7 @@ Ein Ticketsystem für das Heimnetz. Familie und Gäste melden Probleme mit WLAN,
 
 ![Ticketliste im Design Windows XP](docs/bilder/design-xp.png)
 
-> **Hinweis:** Nur für das Heimnetz gedacht. Keine Portfreigabe ins Internet einrichten.
+> **Hinweis:** Zunächst nur im Heimnetz erreichbar. Eine Portfreigabe ins Internet nur nach [Anleitung](docs/ANLEITUNG_INTERNET.md) einrichten.
 
 ```mermaid
 flowchart LR
@@ -27,6 +27,7 @@ flowchart LR
 | 🧪 **[Lokal testen](docs/LOKAL_TESTEN.md)** | Website mit Testdaten auf dem eigenen PC, ohne Raspberry Pi und Docker |
 | 🔧 **[Installation](docs/ANLEITUNG.md)** | Einrichtung auf dem Raspberry Pi, Zertifikat, Testdaten |
 | 🔄 **[Automatische Aktualisierung](docs/ANLEITUNG_AUTOUPDATE.md)** | Der Pi holt sich geprüfte Stände selbst |
+| 🌐 **[Zugang aus dem Internet](docs/ANLEITUNG_INTERNET.md)** | Eigene Adresse mit gültigem Zertifikat, ohne VPN |
 | 📶 **[Gästenetz](docs/ANLEITUNG_GAESTENETZ.md)** | Zugang für Gäste mit einer FRITZ!Box |
 
 Das Wiki liegt als Quelle in [`docs/wiki/`](docs/wiki).
@@ -39,6 +40,8 @@ Das Wiki liegt als Quelle in [`docs/wiki/`](docs/wiki).
 | Sicherung und Wiederherstellung | ✅ getestet |
 | CI: Tests, Container auf ARM64, Projektseite, Linkprüfung | ✅ |
 | Automatische Aktualisierung | ✅ simuliert · ⏳ auf dem Pi ungetestet |
+| Zwei-Faktor-Anmeldung | ✅ getestet |
+| Zugang aus dem Internet | ✅ simuliert · ⏳ mit echter Portfreigabe ungetestet |
 | Zugang aus dem Gästenetz | ✅ simuliert · ⏳ mit echter FRITZ!Box ungetestet |
 
 Details und nächste Schritte: [Roadmap](docs/wiki/Roadmap.md).

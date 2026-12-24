@@ -99,3 +99,39 @@ CREATE TABLE IF NOT EXISTS gelesen (
     gelesen_bis TEXT NOT NULL,
     PRIMARY KEY (nutzer_id, ticket_id)
 );
+
+
+-- Zwei-Faktor-Anmeldung. Eigene Tabellen: der vorherige Stand laeuft damit weiter.
+CREATE TABLE IF NOT EXISTS zwei_faktor (
+    nutzer_id INTEGER PRIMARY KEY REFERENCES nutzer(id),
+    geheimnis TEXT NOT NULL,
+    aktiv INTEGER NOT NULL DEFAULT 0 CHECK (aktiv IN (0, 1)),
+    letzter_schritt INTEGER NOT NULL DEFAULT 0  -- jeder Code gilt nur einmal
+);
+
+CREATE TABLE IF NOT EXISTS ersatzcodes (
+    nutzer_id INTEGER NOT NULL REFERENCES nutzer(id),
+    code_hash TEXT NOT NULL,
+    PRIMARY KEY (nutzer_id, code_hash)
+);
+
+CREATE TABLE IF NOT EXISTS codeversuche (
+    id INTEGER PRIMARY KEY,
+    nutzer_id INTEGER NOT NULL REFERENCES nutzer(id),
+    zeitpunkt TEXT NOT NULL
+);
+
+-- Passwort stimmt, Code fehlt noch. Berechtigt zu nichts ausser zur Eingabe des Codes.
+CREATE TABLE IF NOT EXISTS anmeldung_offen (
+    token_hash TEXT PRIMARY KEY,
+    nutzer_id INTEGER NOT NULL REFERENCES nutzer(id),
+    laeuft_ab_am TEXT NOT NULL
+);
+
+-- Browser, die sich schon einmal erfolgreich angemeldet haben
+CREATE TABLE IF NOT EXISTS geraete (
+    token_hash TEXT NOT NULL,
+    nutzer_id INTEGER NOT NULL REFERENCES nutzer(id),
+    gesehen_am TEXT NOT NULL,
+    PRIMARY KEY (token_hash, nutzer_id)
+);

@@ -28,6 +28,7 @@ python -m pytest -q
 |---|---|
 | `test_rechte.py` | jede Seite verlangt eine Anmeldung, Nutzer sehen nur eigene Tickets und Bilder, Notizen bleiben intern, Verwaltung nur für Admins |
 | `test_sicherheit.py` | Sperre, Sitzungen, CSRF, XSS, SQL-Injection, Eingaben, Uploads |
+| `test_zweifaktor.py` | Zwei-Faktor-Anmeldung, Ersatzcodes, verteilte Angriffe |
 | `test_ablauf.py` | Ticket von der Meldung bis zur Bestätigung, Suche, Kategorien, Designs, Befehle, Sicherung |
 
 ## Noch nicht automatisch getestet
