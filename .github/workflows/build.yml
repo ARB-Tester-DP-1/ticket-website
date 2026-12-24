@@ -50,6 +50,8 @@ jobs:
           docker compose exec -T app flask testdaten > /dev/null
           betrieb/sicherung.sh
           betrieb/wiederherstellen.sh sicherungen/tickets-*.tar.gz
+      - name: Langsame Verbindungen blockieren die Seite nicht
+        run: python3 .github/scripts/langsame_verbindungen.py 127.0.0.1 8443
       - name: Konfiguration für den Zugang aus dem Internet
         run: |
           TICKET_DOMAIN=tickets.example.org COMPOSE_FILE=compose.yaml:compose.internet.yaml \

@@ -6,6 +6,7 @@
 | Rechte | werden bei jeder Anfrage auf dem Server geprüft; ohne ausdrückliche Freigabe ist jede Seite gesperrt; fremde Tickets liefern "Nicht gefunden" |
 | Zwei-Faktor | Einmalcodes per App (TOTP), Pflicht für Admins, freiwillig für Nutzer; jeder Code gilt einmal; 8 Ersatzcodes; nach 10 falschen Codes 24 Stunden gesperrt |
 | Sperre | 5 Fehlversuche je Konto und IP-Adresse und 20 je IP-Adresse in 15 Minuten; 30 je Konto über alle Adressen in 24 Stunden, davon ausgenommen sind Browser, die sich schon einmal angemeldet haben |
+| Langsame Verbindungen | Caddy nimmt Anfragen bis 64 KB erst vollständig an, bevor die Anwendung sie bekommt; ohne Anmeldung sind höchstens 16 KB erlaubt |
 | Sitzung | Cookie HttpOnly, SameSite, Secure; in der Datenbank nur als Hash; endet nach 14 Tagen, ein Passwortwechsel meldet andere Geräte ab |
 | CSRF | Token in jedem Formular, zusätzlich Prüfung der Herkunft |
 | XSS | automatisches Maskieren, strenge Content Security Policy |

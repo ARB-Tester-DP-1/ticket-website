@@ -26,7 +26,12 @@
 	}
 	encode gzip
 	header -Server
-	reverse_proxy app:8000
+	reverse_proxy app:8000 {
+		# Kleine Anfragen erst vollstaendig annehmen, dann weitergeben. Sonst belegt jede
+		# langsame Verbindung einen der vier Threads der Anwendung. Ohne Anmeldung nimmt sie
+		# hoechstens 16 KB an, der Puffer muss groesser sein.
+		request_buffers 64KB
+	}
 }
 
 {$TICKET_ADRESSEN} {
