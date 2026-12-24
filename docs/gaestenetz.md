@@ -8,10 +8,11 @@ Annahmen in den Beispielen: Heimnetz über LAN-Kabel (`eth0`), Gästenetz über 
 
 ## 1. Firewall
 
-In `betrieb/gaestenetz.nft` oben Anschluss und Gäste-Adresse des Pi eintragen, dann:
+Datei kopieren und in der Kopie oben Anschluss und Gäste-Adresse des Pi eintragen:
 
 ```sh
 sudo cp betrieb/gaestenetz.nft /etc/ittickets-gaestenetz.nft
+sudo nano /etc/ittickets-gaestenetz.nft
 sudo cp betrieb/ittickets-gaestenetz.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now ittickets-gaestenetz

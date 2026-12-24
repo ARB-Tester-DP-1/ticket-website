@@ -17,7 +17,7 @@ Der Container mit der Anwendung hat keinen Zugang zum Internet oder Heimnetz.
 Voraussetzungen: Raspberry Pi mit 64-Bit-System, [Docker mit Compose](https://docs.docker.com/engine/install/debian/), Internetzugang für die Installation.
 
 1. In der FRITZ!Box dem Pi eine feste IPv4-Adresse geben: Heimnetz > Netzwerk > Gerät bearbeiten > "Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen".
-2. Projekt auf den Pi holen und in den Ordner wechseln.
+2. Projekt auf den Pi holen, am besten gleich mit automatischer Aktualisierung: [docs/autoupdate.md](docs/autoupdate.md), Schritte 1 bis 3.
 3. Einstellungen anlegen und die IP-Adresse des Pi eintragen (`TICKET_IP` und `TICKET_ADRESSEN`):
 
    ```sh
@@ -109,13 +109,16 @@ Die Sicherung wird vorher geprüft. Der bisherige Stand bleibt im Datenvolume im
 | Status | `docker compose ps` |
 | Protokoll | `docker compose logs --tail 50` |
 | Passwort des Admins vergessen | `docker compose exec app flask passwort-zuruecksetzen NAME` |
-| Aktualisieren (vorher sichern) | `git pull && docker compose build --pull && docker compose pull caddy && docker compose up -d` |
+| Aktualisieren | automatisch, siehe [docs/autoupdate.md](docs/autoupdate.md), oder von Hand mit `betrieb/aktualisieren.sh` |
+| Basis-Images erneuern (Sicherheitsupdates) | `docker compose build --pull && docker compose pull caddy && docker compose up -d` |
 
 Startet `caddy` mit "cannot assign requested address" nicht, stimmt `TICKET_IP` nicht mit der Adresse des Pi überein (`ip -4 addr`).
 
 Gästenetz: siehe [docs/gaestenetz.md](docs/gaestenetz.md). Datenmodell und Regeln: siehe [docs/entwurf.md](docs/entwurf.md).
 
 ## Entwicklung
+
+Entwickelt wird auf `dev`. Von dort geht es per Pull Request nach `main` und dann automatisch auf den Pi.
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
