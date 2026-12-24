@@ -39,9 +39,9 @@ Das Wiki liegt als Quelle in [`docs/wiki/`](docs/wiki).
 | Website (Anmeldung, Tickets, Bilder, Verwaltung, vier Designs) | ✅ getestet |
 | Sicherung und Wiederherstellung | ✅ getestet |
 | CI: Tests, Container auf ARM64, Projektseite, Linkprüfung | ✅ |
-| Automatische Aktualisierung | ✅ simuliert · ⏳ auf dem Pi ungetestet |
+| Automatische Aktualisierung | ✅ läuft auf dem Pi |
 | Zwei-Faktor-Anmeldung | ✅ getestet |
-| Zugang aus dem Internet | ✅ simuliert · ⏳ mit echter Portfreigabe ungetestet |
+| Zugang aus dem Internet | ✅ läuft mit FRITZ!Box und DuckDNS |
 | Zugang aus dem Gästenetz | ✅ simuliert · ⏳ mit echter FRITZ!Box ungetestet |
 
 Details und nächste Schritte: [Roadmap](docs/wiki/Roadmap.md).
