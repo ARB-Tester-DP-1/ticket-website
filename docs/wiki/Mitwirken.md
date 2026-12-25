@@ -51,11 +51,25 @@ git push
 |---|---|
 | Geheimnisse | nie committen: `.env`, Schlüssel, Sicherungen. Vorlagen heißen `*.example` |
 | Sprache | Doku, Kommentare und Bezeichner auf Deutsch, technische Begriffe dürfen englisch bleiben |
-| Python | Versionen in `requirements.txt` festlegen; neue Funktionen mit Test |
+| Python | neue Funktionen mit Test; Pakete nur wie [unten](#python-pakete-ändern) ändern |
 | Rechte | neue Seiten mit Test in `test_rechte.py` |
+| Skripte in `betrieb/` | mit Test in `betrieb/tests/`. `sicherung.sh` muss auch mit dem vorherigen Stand der Anwendung laufen, weil es beim Aktualisieren schon aus dem neuen kommt |
 | Datenbank | Schemaänderungen müssen mit vorhandenen Daten und mit dem vorherigen Stand laufen, weil der Pi bei Fehlern zurückkehrt |
 | Oberfläche | keine Farbverläufe, Schatten, Animationen oder Emojis; jede Änderung in allen vier Designs ansehen |
 | Doku | Wiki-Seiten in `docs/wiki/` bearbeiten, neue Seiten in `Home.md`, `_Sidebar.md` und `mkdocs.yml` eintragen |
+
+## Python-Pakete ändern
+
+Direkt benötigte Pakete stehen in `requirements.in`, für Tests in `requirements-dev.in`. Daraus erzeugt `pip-compile` die `.txt`-Dateien mit allen Abhängigkeiten, Versionen und Prüfsummen. Die `.txt`-Dateien nie von Hand ändern. Mit Python 3.13, wie im Dockerfile:
+
+```bash
+cd server/web
+pip install pip-tools
+pip-compile --generate-hashes --strip-extras --output-file=requirements.txt requirements.in
+pip-compile --generate-hashes --strip-extras --output-file=requirements-dev.txt requirements-dev.in
+```
+
+Neue Versionen, auch der indirekten Pakete, meldet Dependabot als Pull Request nach `dev`.
 
 ## Projektwebseite lokal ansehen
 

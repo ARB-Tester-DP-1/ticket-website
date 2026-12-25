@@ -9,7 +9,7 @@ Web-Oberfläche des Ticketsystems. Code: [`server/web/`](https://github.com/ARB-
 | /anmelden | Anmeldung | alle |
 | /passwort | Passwort ändern (Pflicht nach Startpasswort) | angemeldet |
 | /anmelden/code | zweiter Schritt der Anmeldung | nach richtigem Passwort |
-| /zwei-faktor | Zwei-Faktor-Anmeldung einrichten, entfernen | angemeldet |
+| /zwei-faktor | Zwei-Faktor-Anmeldung einrichten, entfernen, beides mit Passwort und Code | angemeldet |
 | /design | Design wählen | angemeldet |
 | /tickets | Meine Tickets bzw. Admin-Übersicht | Nutzer: eigene, Admin: alle |
 | /tickets/neu | Titel, Beschreibung, Kategorie, Priorität, Bilder | angemeldet |
@@ -64,7 +64,7 @@ Auf dem Pi jeweils mit `docker compose exec app` davor:
 | Befehl | Zweck |
 |---|---|
 | `flask admin-anlegen NAME [ANZEIGENAME]` | Admin-Konto mit zufälligem Startpasswort |
-| `flask passwort-zuruecksetzen NAME` | neues Startpasswort, hebt auch die Sperre auf |
+| `flask passwort-zuruecksetzen NAME` | neues Startpasswort, hebt auch die Sperre auf. **Ein deaktiviertes Konto wird dabei wieder aktiv**, die Ausgabe weist darauf hin |
 | `flask zwei-faktor-entfernen NAME` | für einen Admin ohne Handy und Ersatzcodes |
 | `flask testdaten` | Beispiele, nur in leerer Datenbank |
 

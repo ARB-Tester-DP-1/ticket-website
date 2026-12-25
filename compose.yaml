@@ -9,9 +9,13 @@ services:
       TICKETS_ZEITZONE: ${TICKET_ZEITZONE:-Europe/Berlin}
     volumes:
       - daten:/daten
-    networks: [intern]          # kein Zugang zum Heimnetz oder Internet
+    networks: [intern]          # kein Zugang zum Heimnetz oder Internet, siehe docs/wiki/Sicherheit.md
     read_only: true
     tmpfs: ["/tmp:size=128m"]
+    # Schuetzt Pi-hole und den Rest eines Pi mit 1 GB: Wird es zu viel, startet nur der Prozess
+    # der Anwendung neu. Gemessen: 460 MB bei 4 gleichzeitigen Uploads mit je 5 grossen Fotos,
+    # 560 MB bei 5 grossen WebP mit Transparenz.
+    mem_limit: 640m
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
 

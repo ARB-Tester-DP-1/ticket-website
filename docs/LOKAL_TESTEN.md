@@ -24,11 +24,13 @@ git clone https://github.com/ARB-Tester-DP-1/ticket-website.git
 cd ticket-website\server\web
 python -m venv venv
 venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.in
 $env:FLASK_APP = "tickets"; $env:TICKETS_SICHERE_COOKIES = "0"
 flask testdaten
 flask run
 ```
+
+Unter Windows `requirements.in` verwenden: `requirements.txt` ist für Linux erzeugt, dort fehlt ein Paket, das nur Windows braucht.
 
 `flask testdaten` zeigt vier Konten (`admin`, `anna`, `maria`, `peter`) mit zufälligen Startpasswörtern an. Danach <http://127.0.0.1:5000> öffnen.
 
@@ -44,7 +46,7 @@ flask run
 ## Tests
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt    # Windows: requirements-dev.in
 python -m pytest -q
 ```
 

@@ -25,15 +25,24 @@ Die Regeln stehen in einer eigenen Tabelle. Docker, Pi-hole und deren Einstellun
 
 ## 2. Pi mit dem Gästenetz verbinden
 
+Die Verbindung wird mit `autoconnect no` gespeichert: Nach einem Neustart stellt sie nicht NetworkManager her, sondern der Dienst `ittickets-gaeste-verbindung`, und zwar nur, wenn die Firewall steht. Scheitert die Firewall, bleibt das Gästenetz getrennt. Heimnetz und Ticketsystem laufen weiter.
+
 Feste Adresse außerhalb des Bereichs wählen, den die FRITZ!Box im Gästenetz verteilt. `never-default` sorgt dafür, dass der Pi das Heimnetz weiter als Weg ins Internet nutzt.
 
 ```sh
-sudo nmcli connection add type wifi ifname wlan0 con-name gaeste ssid "NAME DES GAST-WLANS" \
+sudo nmcli connection add type wifi ifname wlan0 con-name gaeste autoconnect no ssid "NAME DES GAST-WLANS" \
   wifi-sec.key-mgmt wpa-psk wifi-sec.psk "GAST-WLAN-PASSWORT" \
   ipv4.method manual ipv4.addresses 192.168.179.10/24 ipv4.never-default yes \
   ipv4.ignore-auto-dns yes ipv6.method disabled
-sudo nmcli connection up gaeste
+sudo cp server/gaestenetz/ittickets-gaeste-verbindung.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now ittickets-gaeste-verbindung
+nmcli connection show --active
 ```
+
+In der letzten Ausgabe muss `gaeste` stehen. Bei einem LAN-Adapter außerdem mit `nmcli connection show` prüfen, dass es für dessen Anschluss keine zweite Verbindung gibt, sie würde an der Firewall vorbei automatisch starten.
+
+**Schon früher eingerichtet?** Dann einmal `sudo nmcli connection modify gaeste connection.autoconnect no` ausführen und danach die vier Befehle ab `sudo cp`.
 
 Ist `wlan0` bisher mit dem Heimnetz verbunden, zuerst auf LAN-Kabel umstellen, sonst bricht die eigene Verbindung ab.
 
@@ -69,6 +78,17 @@ Mit einem Handy im Gäste-WLAN:
 - `https://192.168.179.10:8443` zeigt die Anmeldung.
 - `http://192.168.179.10/admin` (Pi-hole) lädt nicht.
 - `https://192.168.178.10:8443` lädt nicht.
+
+Einmal auch den Ernstfall prüfen, am besten mit Tastatur und Bildschirm am Pi oder über das Heimnetz:
+
+```sh
+echo "fehler" | sudo tee -a /etc/ittickets-gaestenetz.nft
+sudo reboot
+# danach:
+nmcli connection show --active            # "gaeste" darf nicht dabei sein
+sudo sed -i '$d' /etc/ittickets-gaestenetz.nft
+sudo systemctl start ittickets-gaeste-verbindung
+```
 
 Gäste sehen eine Zertifikatswarnung und müssen sie einmal bestätigen. Das gilt hier auch mit installiertem Stammzertifikat, weil bei Aufrufen über eine IP-Adresse immer das Zertifikat der Heimnetz-Adresse ausgeliefert wird.
 

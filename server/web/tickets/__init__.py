@@ -1,5 +1,6 @@
 """IT-Tickets: kleines Ticketsystem fuer das Heimnetz."""
 import os
+import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -34,7 +35,9 @@ def create_app(einstellungen=None):
     # Genau ein vorgeschalteter Proxy (Caddy)
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 
-    db.einrichten(app)
+    # flask wiederherstellen ersetzt die Datenbank. Eine beschaedigte darf dabei nicht stoeren.
+    if sys.argv[1:2] != ["wiederherstellen"]:
+        db.einrichten(app)
     app.teardown_appcontext(db.schliessen)
     app.before_request(anmeldung.pruefen)
     app.register_blueprint(anmeldung.bp)

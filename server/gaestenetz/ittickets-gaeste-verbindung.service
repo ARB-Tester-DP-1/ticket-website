@@ -1,0 +1,21 @@
+[Unit]
+Description=Gaestenetz erst nach erfolgreicher Firewall verbinden (IT-Tickets)
+# Requires + After: Scheitert die Firewall, startet dieser Dienst nicht, und die Verbindung
+# "gaeste" bleibt getrennt. Sie ist dafuer mit "autoconnect no" gespeichert.
+Requires=ittickets-gaestenetz.service NetworkManager.service
+After=ittickets-gaestenetz.service NetworkManager.service
+PartOf=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# --temporary gilt nur bis zum naechsten Neustart. Bis dahin verbindet NetworkManager selbst neu,
+# zum Beispiel wenn das WLAN kurz weg war.
+ExecStart=/usr/bin/nmcli connection modify --temporary gaeste connection.autoconnect yes
+# Darf scheitern: Ist das WLAN noch nicht da, verbindet NetworkManager spaeter
+ExecStart=-/usr/bin/nmcli --wait 30 connection up gaeste
+ExecStop=-/usr/bin/nmcli connection modify --temporary gaeste connection.autoconnect no
+ExecStop=-/usr/bin/nmcli connection down gaeste
+
+[Install]
+WantedBy=multi-user.target

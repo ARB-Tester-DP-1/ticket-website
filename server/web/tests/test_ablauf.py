@@ -124,6 +124,16 @@ def test_befehle(app, sql):
     assert lauf.invoke(args=["testdaten"]).exit_code != 0  # nie in eine gefuellte Datenbank
 
 
+def test_passwort_zuruecksetzen_nennt_die_aktivierung(app, sql):
+    """Ob das Konto dabei aktiv werden soll, ist noch nicht entschieden (Issue 9, C5)."""
+    lauf = app.test_cli_runner()
+    assert "deaktiviert" not in lauf.invoke(args=["passwort-zuruecksetzen", "anna"]).output
+    sql("UPDATE nutzer SET aktiv = 0 WHERE id = 2")
+    assert "Das Konto war deaktiviert und ist jetzt wieder aktiv" in \
+        lauf.invoke(args=["passwort-zuruecksetzen", "anna"]).output
+    assert sql("SELECT aktiv FROM nutzer WHERE id = 2") == [(1,)]
+
+
 def test_sicherung_und_wiederherstellung(app, anna, ticket, sql):
     from .test_rechte import png
     anna.post(f"/tickets/{ticket}/antwort", {"text": "Mit Bild", "bilder": (png(), "a.png")})

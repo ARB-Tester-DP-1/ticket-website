@@ -1,0 +1,56 @@
+#!/bin/bash
+# Attrappe fuer docker. $ATTRAPPE ist ein Ordner:
+#   protokoll        jeder Aufruf, der etwas veraendert
+#   image/NAME       Inhalt = Kennung des Images
+#   laeuft           Kennung des Images, mit dem "app" gerade laeuft
+#   defekt           Kennungen, die nicht starten
+#   bau-scheitert, bau-haengt, holen-scheitert, sicherung-scheitert, start-haengt,
+#   einspielen-dauert   einmaliges Verhalten
+cd "${ATTRAPPE:?}/.." || exit 1
+einmal() { [ -e "${ATTRAPPE:?}/${1:?}" ] && rm "${ATTRAPPE:?}/${1:?}"; }
+bild() { echo "${ATTRAPPE:?}/image/${1//[:\/]/_}"; }
+sagen() { echo "$*" >> "${ATTRAPPE:?}/protokoll"; }
+
+if [ "$1" != compose ]; then
+    case "$1 $2" in
+        "image inspect") cat "$(bild "${!#}")" 2>/dev/null; exit ;;
+        "image rm") sagen "image rm $3"; exit 0 ;;
+        "tag "*) [ -e "$(bild "$2")" ] || exit 1; cp "$(bild "$2")" "$(bild "$3")"; exit ;;
+    esac
+    echo "Attrappe kennt nicht: docker $*" >&2; exit 99
+fi
+shift
+case "$1" in
+    ps) cat "$ATTRAPPE/laeuft" 2>/dev/null; exit 0 ;;
+    port) echo 127.0.0.1:8443 ;;
+    logs) ;;
+    config) echo ittickets-app; cat caddy-version ;;
+    pull)
+        sagen pull
+        if einmal holen-scheitert; then exit 1; fi
+        echo neu > "$(bild "$(cat caddy-version)")" ;;
+    build)
+        sagen "build $(cat stand)"
+        if einmal bau-haengt; then touch "$ATTRAPPE/haengt"; sleep 60; fi
+        if einmal bau-scheitert; then echo "Netz weg" >&2; exit 1; fi
+        cp stand "$(bild ittickets-app:latest)" ;;
+    up)
+        neu="$(cat "$(bild ittickets-app:latest)")"
+        sagen "up $neu"
+        [ -e "$(bild "$(cat caddy-version)")" ] || { echo "Caddy fehlt" >&2; exit 1; }
+        echo "$neu" > "$ATTRAPPE/laeuft"
+        if einmal start-haengt; then touch "$ATTRAPPE/haengt"; sleep 60; fi
+        ! grep -qxF "$neu" "$ATTRAPPE/defekt" 2>/dev/null ;;
+    exec)
+        sagen sicherung
+        if einmal sicherung-scheitert; then exit 1; fi
+        ! grep -qxF "$(cat "$ATTRAPPE/laeuft")" "$ATTRAPPE/defekt" 2>/dev/null || exit 1
+        echo daten | gzip ;;
+    stop) sagen stop ;;
+    run)
+        sagen "einspielen beginnt"
+        cat > /dev/null
+        if einmal einspielen-dauert; then touch "$ATTRAPPE/haengt"; sleep 3; fi
+        sagen "einspielen fertig" ;;
+    *) echo "Attrappe kennt nicht: docker compose $*" >&2; exit 99 ;;
+esac

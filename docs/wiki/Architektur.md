@@ -12,7 +12,7 @@ flowchart LR
     end
 ```
 
-Nur `caddy` veröffentlicht einen Port. `app` hat keinen Zugang zum Internet oder Heimnetz. Ohne Vorwissen erklärt: [So funktioniert es](So-funktioniert-es.md).
+Nur `caddy` veröffentlicht einen Port. `app` hat keinen Zugang zum Internet oder Heimnetz, erreicht aber [Dienste auf dem Pi selbst](Sicherheit.md#zu-beachten). Ohne Vorwissen erklärt: [So funktioniert es](So-funktioniert-es.md).
 
 ## Zugänge
 
@@ -48,7 +48,8 @@ Der Pi holt sich den Stand selbst. GitHub braucht deshalb keinen Zugang zum Heim
 
 ```mermaid
 flowchart TD
-    A[Neuer Stand auf pi] --> B[Daten sichern] --> C[Bauen und starten]
+    A[Neuer Stand auf pi] --> B[Bauen] -- klappt --> S[Daten sichern] --> C[Starten]
+    B -- "scheitert, z. B. kein Netz" --> W[beim nächsten Lauf erneut versuchen]
     C --> E{Antwortet die Website?}
     E -- ja --> F[fertig]
     E -- nein --> G[bisherigen Stand wieder starten] --> H[diesen Stand nicht erneut versuchen]

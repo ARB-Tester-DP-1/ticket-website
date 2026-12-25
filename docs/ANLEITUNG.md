@@ -57,6 +57,8 @@ Der letzte Block erlaubt Docker ohne `sudo` und gibt dem Benutzer damit praktisc
    docker compose up -d --build
    ```
 
+   Die Anwendung darf höchstens 640 MB Arbeitsspeicher belegen, damit ein großes Bild nicht Pi-hole mitreißt. Meldet `docker info` am Ende "No memory limit support", ist diese Grenze unwirksam. Dann in `/boot/firmware/cmdline.txt` ans Ende der einen vorhandenen Zeile ` cgroup_memory=1 cgroup_enable=memory` anhängen und den Pi neu starten.
+
 6. Admin-Konto anlegen. Es gibt kein Standardkonto, das Startpasswort ist zufällig:
 
    ```sh

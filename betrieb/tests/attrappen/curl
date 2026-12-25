@@ -1,0 +1,3 @@
+#!/bin/bash
+# Attrappe fuer curl: /gesund antwortet, solange kein defekter Stand laeuft
+! grep -qxF "$(cat "${ATTRAPPE:?}/laeuft")" "${ATTRAPPE:?}/defekt" 2>/dev/null

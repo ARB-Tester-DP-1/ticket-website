@@ -5,6 +5,9 @@ updates:
     directory: /server/web
     target-branch: dev
     schedule: { interval: weekly }
+    # Auch indirekte Pakete wie Werkzeug. Sie sind in requirements.txt festgelegt und blieben sonst stehen.
+    allow:
+      - dependency-type: all
     groups:
       python: { patterns: ["*"] }
   - package-ecosystem: github-actions

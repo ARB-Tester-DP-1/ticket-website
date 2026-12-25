@@ -62,13 +62,16 @@ def nutzer_bearbeiten(nr):
         try:
             anzeige = zeile(request.form, "anzeigename", "Name", 50)
             rolle, aktiv = n["rolle"], n["aktiv"]
-            # Das eigene Konto behaelt Rolle und Zugang, so bleibt immer ein Admin uebrig
+            # Das eigene Konto behaelt Rolle und Zugang
             if nr != g.nutzer["id"]:
                 rolle = auswahl(request.form, "rolle", "Rolle", ROLLEN)
                 aktiv = 1 if request.form.get("aktiv") == "1" else 0
             with transaktion() as con:
                 con.execute("UPDATE nutzer SET anzeigename = ?, rolle = ?, aktiv = ? WHERE id = ?",
                             (anzeige, rolle, aktiv, nr))
+                # Zwei Admins koennten sich gleichzeitig gegenseitig entmachten
+                if not con.execute("SELECT 1 FROM nutzer WHERE rolle = 'admin' AND aktiv = 1").fetchone():
+                    raise Eingabefehler("Mindestens ein Admin muss aktiv bleiben.")
                 if not aktiv:
                     con.execute("DELETE FROM sitzungen WHERE nutzer_id = ?", (nr,))
                     con.execute("DELETE FROM anmeldung_offen WHERE nutzer_id = ?", (nr,))

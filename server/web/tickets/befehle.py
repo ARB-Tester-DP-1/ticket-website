@@ -1,5 +1,6 @@
 """Befehle fuer den Betrieb: flask admin-anlegen, passwort-zuruecksetzen, zwei-faktor-entfernen, testdaten,
 sicherung, wiederherstellen."""
+import io
 import os
 import shutil
 import sqlite3
@@ -54,7 +55,7 @@ def admin_anlegen(name, anzeigename):
 @click.argument("name")
 def passwort_zuruecksetzen(name):
     """Setzt ein neues Startpasswort, z. B. fuer einen ausgesperrten Admin."""
-    n = eine("SELECT id, anmeldename FROM nutzer WHERE anmeldename = ?", name.strip().lower())
+    n = eine("SELECT id, anmeldename, aktiv FROM nutzer WHERE anmeldename = ?", name.strip().lower())
     if n is None:
         raise click.ClickException("Diesen Anmeldenamen gibt es nicht.")
     passwort = startpasswort()
@@ -66,6 +67,9 @@ def passwort_zuruecksetzen(name):
         con.execute("DELETE FROM anmeldung_offen WHERE nutzer_id = ?", (n["id"],))
         con.execute("DELETE FROM anmeldeversuche WHERE anmeldename = ?", (n["anmeldename"],))
     click.echo(f"Neues Startpasswort für {n['anmeldename']}: {passwort}")
+    if not n["aktiv"]:
+        click.echo("ACHTUNG: Das Konto war deaktiviert und ist jetzt wieder aktiv. "
+                   "Soll es gesperrt bleiben, unter \"Nutzer\" wieder deaktivieren.")
 
 
 @click.command("zwei-faktor-entfernen")
@@ -144,6 +148,10 @@ def testdaten():
         click.echo(f"  {name:<8} {passwort}")
 
 
+# Liste in der Sicherung: Bilder, deren Datei schon beim Sichern fehlte
+FEHLLISTE = "fehlende-bilder.txt"
+
+
 @click.command("sicherung")
 @with_appcontext
 def sicherung():
@@ -165,8 +173,18 @@ def sicherung():
             ziel.close()
         with tarfile.open(fileobj=sys.stdout.buffer, mode="w|gz") as tar:
             tar.add(kopie, "tickets.sqlite3")
+            fehlend = []
             for name in namen:
-                tar.add(datenbankpfad().parent / "bilder" / name, f"bilder/{name}")
+                try:
+                    tar.add(datenbankpfad().parent / "bilder" / name, f"bilder/{name}")
+                except FileNotFoundError:
+                    fehlend.append(name)
+                    click.echo(f"Warnung: Die Bilddatei {name} fehlt und ist nicht in der Sicherung.", err=True)
+            if fehlend:
+                liste = "\n".join(fehlend).encode()
+                eintrag = tarfile.TarInfo(FEHLLISTE)
+                eintrag.size = len(liste)
+                tar.addfile(eintrag, io.BytesIO(liste))
 
 
 @click.command("wiederherstellen")
@@ -174,6 +192,7 @@ def sicherung():
 def wiederherstellen():
     """Liest eine Sicherung von der Standardeingabe. Die Anwendung muss gestoppt sein."""
     daten = Path(current_app.config["DATEN"])
+    daten.mkdir(parents=True, exist_ok=True)
     neu = Path(tempfile.mkdtemp(prefix="neu-", dir=daten))
     try:
         try:
@@ -186,10 +205,14 @@ def wiederherstellen():
                 anzahl = con.execute("SELECT count(*) FROM tickets").fetchone()[0]
             finally:
                 con.close()
+            liste = neu / FEHLLISTE
+            bekannt = set(liste.read_text("utf-8").split()) if liste.is_file() else set()
         except (tarfile.TarError, sqlite3.Error, OSError, EOFError) as f:
             raise click.ClickException(f"Keine gültige Sicherung, es wurde nichts geändert: {f}") from f
         (neu / "bilder").mkdir(exist_ok=True)
-        if not geprueft or any(not (neu / "bilder" / n).is_file() for n in namen):
+        fehlend = {n for n in namen if not (neu / "bilder" / n).is_file()}
+        # Nur Bilder, die schon beim Sichern fehlten, duerfen fehlen
+        if not geprueft or fehlend - bekannt:
             raise click.ClickException("Die Sicherung ist unvollständig. Es wurde nichts geändert.")
         # Bisherigen Stand aufheben statt loeschen
         alt = daten / f"vorher-{datetime.now():%Y%m%d-%H%M%S}"
@@ -200,5 +223,8 @@ def wiederherstellen():
         for name in ("tickets.sqlite3", "bilder"):
             os.replace(neu / name, daten / name)
         click.echo(f"{anzahl} Tickets wiederhergestellt. Der bisherige Stand liegt im Ordner {alt.name}.")
+        if fehlend:
+            click.echo(f"Hinweis: {len(fehlend)} Bilddatei{'en fehlten' if len(fehlend) > 1 else ' fehlte'} "
+                       "schon beim Sichern. Die Tickets sind vollständig, diese Bilder nicht.")
     finally:
         shutil.rmtree(neu, ignore_errors=True)
